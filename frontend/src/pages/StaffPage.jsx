@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import api, { errorMessage } from '../api'
 import { useAuth } from '../auth'
+import { playChime, unlockChimeOn } from '../chime'
 import { MiniConsole, popout, popoutSupported, toConsole, usePopout } from '../components/StaffPopout'
 import { ErrorBox, Icon, Modal, PasswordInput } from '../components/ui'
 import { initials, timeOf } from '../format'
@@ -51,7 +52,7 @@ export default function StaffPage() {
     }
   }, [flash])
 
-  // New patients while away: the tab title blinks "● 2 new patients" until the console is looked at again.
+  // New patients while away: the tab title blinks "● 2 new patients" (and a chime plays) until the console is looked at again.
   const seen = useRef(null) // ticket ids in the queue at the last refresh
   const unseen = useRef(0)
 
@@ -93,10 +94,16 @@ export default function StaffPage() {
     if (!data?.assigned) { seen.current = null; return }
     const ids = data.up_next.map((t) => t.id)
     if (seen.current && data.point.is_open && away()) {
-      unseen.current += ids.filter((id) => !seen.current.has(id)).length
+      const fresh = ids.filter((id) => !seen.current.has(id)).length
+      unseen.current += fresh
+      if (fresh) playChime() // with the blinking title: one chime per refresh that brought someone new
     }
     seen.current = new Set(ids)
   }, [data])
+
+  // A click in the console or its pop-out lets Chrome play the chime.
+  useEffect(() => unlockChimeOn(), [])
+  useEffect(() => (pop.win ? unlockChimeOn(pop.win.document) : undefined), [pop.win])
 
   // Unassigned meanwhile: nothing to pop out.
   const { close: closePop } = pop

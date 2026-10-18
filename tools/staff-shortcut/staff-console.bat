@@ -36,6 +36,6 @@ powershell -NoProfile -Command "try { $c = New-Object Net.Sockets.TcpClient; $c.
 
 start "" "%CHROME%" --app="http://%HOST%:5193/staff" --user-data-dir="%LOCALAPPDATA%\MEDQStaff" ^
   --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows ^
-  --no-first-run --disable-session-crashed-bubble
+  --no-first-run --disable-session-crashed-bubble --autoplay-policy=no-user-gesture-required
 
 if exist "%~dp0flash-watch.ps1" start "" /min powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%~dp0flash-watch.ps1"
