@@ -56,6 +56,43 @@ class CloseStaleTicketsTest extends TestCase
         $this->assertSame('waiting', $todayWaiting->fresh()->status, "today's tickets are untouched");
     }
 
+    public function test_a_new_day_starts_with_every_window_closed(): void
+    {
+        \App\Models\Setting::put(\App\Services\StaleTicketCloser::WINDOWS_CLOSED_ON, today()->subDay()->toDateString());
+        $this->assertGreaterThan(0, \App\Models\ServicePoint::where('is_open', true)->count()); // seeded: most windows open
+
+        $this->getJson('/api/kiosk/departments')->assertOk(); // first request of the day
+
+        $this->assertSame(0, \App\Models\ServicePoint::where('is_open', true)->count());
+        $this->assertSame(today()->toDateString(), \App\Models\Setting::get(\App\Services\StaleTicketCloser::WINDOWS_CLOSED_ON));
+    }
+
+    public function test_windows_opened_during_the_day_stay_open_even_if_the_cache_is_cleared(): void
+    {
+        \App\Models\Setting::put(\App\Services\StaleTicketCloser::WINDOWS_CLOSED_ON, today()->subDay()->toDateString());
+        $this->getJson('/api/kiosk/departments')->assertOk(); // closes them for today
+
+        $jose = User::where('username', 'jreyes')->first(); // OPD Window 1
+        Sanctum::actingAs($jose);
+        $this->putJson('/api/staff/open', ['is_open' => true])->assertOk();
+
+        \Illuminate\Support\Facades\Cache::flush(); // e.g. cache:clear at noon
+        $this->getJson('/api/kiosk/departments')->assertOk();
+        $this->assertTrue($jose->servicePoint->fresh()->is_open, 'not closed again the same day');
+
+        $this->travel(1)->days(); // next day: closed again
+        $this->getJson('/api/kiosk/departments')->assertOk();
+        $this->assertFalse($jose->servicePoint->fresh()->is_open);
+    }
+
+    public function test_the_first_run_ever_does_not_close_windows_mid_day(): void
+    {
+        $open = \App\Models\ServicePoint::where('is_open', true)->count();
+        $this->getJson('/api/kiosk/departments')->assertOk(); // no day recorded yet (just deployed)
+        $this->assertSame($open, \App\Models\ServicePoint::where('is_open', true)->count());
+        $this->assertSame(today()->toDateString(), \App\Models\Setting::get(\App\Services\StaleTicketCloser::WINDOWS_CLOSED_ON));
+    }
+
     public function test_it_runs_once_per_day(): void
     {
         $this->getJson('/api/kiosk/departments')->assertOk(); // today's check done

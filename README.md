@@ -145,7 +145,7 @@ A live side view of the hospital lane (drawing and animations from `patient-flow
 
 ## Scheduled jobs and logs
 
-The `scheduler` container runs: **auto wake** (every minute), **close yesterday's open tickets** (00:01; the first API request after midnight does it too) and the **nightly clean-up** (00:10: sign-ins expired over a day ago, unused pairing codes, device Activity older than 90 days — tickets and call history are never removed). Routine runs are logged to `backend/storage/logs/housekeeping-<date>.log` (90 days); errors go to `laravel-<date>.log` (14 days, `LOG_STACK=daily`).
+The `scheduler` container runs: **auto wake** (every minute), **daily reset** (00:01; the first API request after midnight does it too: yesterday's open tickets expire, **every window/counter is set to Closed** so staff press Open at the start of their shift, and numbers restart at 001; the windows part runs once per day, remembered in the `windows_closed_on` setting so a cache clear mid-day can't close windows) and the **nightly clean-up** (00:10: sign-ins expired over a day ago, unused pairing codes, device Activity older than 90 days — tickets and call history are never removed). Routine runs are logged to `backend/storage/logs/housekeeping-<date>.log` (90 days); errors go to `laravel-<date>.log` (14 days, `LOG_STACK=daily`).
 
 ## About (Admin → About)
 
