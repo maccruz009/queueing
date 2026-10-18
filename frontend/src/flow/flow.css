@@ -1,0 +1,150 @@
+/* /flow — live patient flow, in the system's design (TV board / login / admin): blue gradient
+   header, white rounded cards with the stacked tab edge, Figtree + Material icons, light only.
+   Scoped under .flow; the scene SVG takes its colours from the tokens below. */
+.flow {
+  /* System palette (styles.css :root) */
+  --blue:#1E63D6;--navy:#0F2E5C;--tint:#EAF1FC;--subtle:#F1F5FA;--page:#F4F7FB;--border:#E3EAF3;
+  --text:#0E1A2B;--text-2:#3A4B63;--muted:#52627A;--faded:#9AA8BB;--amber:#8A5A00;--amber-bg:#FFF1D6;--green:#137A48;
+  /* Scene tokens */
+  --paper:#FFFFFF;--ink:#0E1A2B;--surface:#FFFFFF;--line:var(--border);--accent:var(--blue);
+  --wall:#EAF1FC;--wall-alt:#E2EBF8;--lobby:#F4F7FB;--pillar:#C9D5E5;--floor:#DCE5F1;--floor-line:#C9D5E5;--base:#9AA8BB;
+  --sign:var(--blue);--sign-ink:#FFFFFF;--screen:var(--navy);--screen-ink:#BFD3F3;--desk:#C9D5E5;--desk-top:#9AA8BB;--chair:#617088;--glass:#BFD3F3;--frame:#52627A;
+  --pri:#B26B00;--s-arrive:#8A97AB;--s-wait:var(--blue);--s-called:#F2A900;--s-serve:var(--green);--dot-text:#FFFFFF;
+  --pants:#3A4B63;--scrubs:#2F7FD8;--scrubs-dark:#1A58C2;--slip:#FFFDF4;--slip-line:#9AA8BB;
+
+  min-height: 100vh; color: var(--text); font-family: 'Figtree', system-ui, sans-serif; font-size: 14px; line-height: 1.45;
+  background: linear-gradient(180deg, #1E63D6 0px, #3F7BE0 220px, #DCE7F7 460px, #F4F7FB 640px) var(--page) no-repeat;
+  padding: 22px clamp(16px, 2.5vw, 40px) 36px;
+}
+.flow * { box-sizing: border-box; }
+.flow .wrap { display: flex; flex-direction: column; gap: 18px; }
+
+/* Header (like the TV board): hospital brand left, Live + clock right, white on blue */
+.flow header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; color: #fff; }
+.flow .f-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.flow .f-brand img { height: 50px; width: auto; display: block; }
+.flow .f-brand div { display: flex; flex-direction: column; gap: 3px; }
+.flow .f-brand b { font-size: 24px; font-weight: 700; }
+.flow .f-brand span { font-size: 16px; opacity: .88; }
+.flow .head-right { display: flex; align-items: center; gap: 18px; }
+.flow .clock { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.flow .clock b { font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1; font-variant-numeric: tabular-nums; }
+.flow .clock span { font-size: 15px; opacity: .9; }
+.flow .live { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.flow .live i { width: 10px; height: 10px; border-radius: 50%; background: #5BE39B; box-shadow: 0 0 0 3px rgba(91,227,155,.3); }
+.flow .live.off i { background: #FFC24D; box-shadow: 0 0 0 3px rgba(255,194,77,.3); }
+
+/* Department picker: a pill in the header that opens a checklist card */
+.flow .f-pick { position: relative; }
+.flow .f-pick-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 0; border-radius: 999px; background: rgba(255,255,255,.18); color: #fff; font: 700 14px 'Figtree', system-ui, sans-serif; cursor: pointer; }
+.flow .f-pick-btn:hover, .flow .f-pick-btn[aria-expanded="true"] { background: rgba(255,255,255,.3); }
+.flow .f-pick-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.flow .f-pick-btn .ms { font-size: 20px; }
+.flow .f-pick-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; width: 300px; max-width: calc(100vw - 32px); background: #fff; color: var(--text); border-radius: 20px; padding: 14px; box-shadow: 0 24px 60px rgba(15,46,92,.25); display: flex; flex-direction: column; gap: 8px; }
+.flow .f-pick-panel[hidden] { display: none; }
+.flow .f-pick-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+.flow .f-pick-head b { font-size: 15px; }
+.flow .f-pick-all { border: 0; background: var(--tint); color: var(--blue); border-radius: 999px; padding: 5px 12px; font: 700 13px 'Figtree', system-ui, sans-serif; cursor: pointer; }
+.flow .f-pick-all:disabled { opacity: .5; cursor: default; }
+.flow .f-pick-list { display: flex; flex-direction: column; gap: 2px; max-height: 60vh; overflow-y: auto; }
+.flow .f-pick-panel { width: 340px; }
+.flow .f-pick-head span { display: inline-flex; gap: 6px; }
+.flow .f-pick-hint { margin: 0; padding: 0 4px; font-size: 12px; color: var(--muted); }
+.flow .f-pick-row { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 2px; border-radius: 12px; font-size: 15px; font-weight: 600; position: relative; }
+.flow .f-pick-row:hover { background: var(--subtle); }
+.flow .f-pick-row.dragging { opacity: .4; }
+.flow .f-pick-row.drop-before { box-shadow: inset 0 3px 0 var(--blue); }
+.flow .f-pick-row.drop-after { box-shadow: inset 0 -3px 0 var(--blue); }
+.flow .f-pick-grip { font-size: 20px; color: var(--faded); cursor: grab; flex: none; }
+.flow .f-pick-label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 4px; cursor: pointer; }
+.flow .f-pick-label > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flow .f-pick-move { width: 28px; height: 28px; flex: none; border: 0; border-radius: 8px; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.flow .f-pick-move:hover:not(:disabled) { background: var(--tint); color: var(--blue); }
+.flow .f-pick-move:disabled { opacity: .25; cursor: default; }
+.flow .f-pick-move .ms { font-size: 18px; }
+.flow .f-pick-row input { width: 18px; height: 18px; accent-color: var(--blue); margin: 0; cursor: pointer; }
+.flow .f-pick-row input:disabled { cursor: not-allowed; }
+.flow .f-pick-icon { width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--tint); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+.flow .f-pick-icon .ms { font-size: 18px; }
+
+/* Connection problem message, shown next to the Live pill */
+.flow .notice:not(:empty) { padding: 7px 14px; border-radius: 999px; background: var(--amber-bg); color: var(--amber); font-weight: 600; font-size: 13px; }
+
+/* The lane: white card with the stacked tab edge (login / board hero) */
+.flow .scene-wrap { position: relative; margin-top: 12px; }
+.flow .f-tab { position: absolute; height: 30px; }
+.flow .f-tab1 { left: 44px; right: 44px; top: -14px; border-radius: 24px 24px 0 0; background: rgba(255,255,255,.35); }
+.flow .f-tab2 { left: 22px; right: 22px; top: -7px; border-radius: 28px 28px 0 0; background: rgba(255,255,255,.6); }
+.flow .scene { position: relative; background: #fff; border-radius: 28px; padding: 14px; box-shadow: 0 24px 60px rgba(15,46,92,.16); display: flex; flex-direction: column; gap: 12px; }
+.flow .scene svg { display: block; width: 100%; height: auto; border-radius: 18px; }
+.flow .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0 6px 2px; font-size: 13px; color: var(--muted); }
+.flow .legend span { display: inline-flex; align-items: center; gap: 7px; }
+.flow .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+/* Cards under the lane (dashboard style) */
+.flow .panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.flow .f-card { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.flow .f-card-head { display: flex; align-items: center; gap: 10px; }
+.flow .f-card-head .ms { width: 36px; height: 36px; border-radius: 50%; background: var(--tint); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.flow .f-card-head b { font-size: 18px; font-weight: 700; }
+.flow .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.flow .fboard { background: var(--subtle); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.flow .fboard-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; min-width: 0; }
+.flow .fboard-icon { width: 36px; height: 36px; flex: none; border-radius: 50%; background: #fff; color: var(--blue); display: flex; align-items: center; justify-content: center; }
+.flow .fboard-icon .ms { font-size: 20px; }
+.flow .fboard h3 { margin: 0; font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flow .fboard .lbl { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.flow .fboard .num { font-size: 26px; font-weight: 800; letter-spacing: -.5px; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--faded); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.flow .fboard .num small { font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-right: 5px; }
+.flow .fboard .num .serving { color: var(--blue); }
+.flow .fboard .num .calling { color: var(--pri); }
+.flow .chips { display: flex; flex-wrap: wrap; gap: 5px; min-height: 24px; }
+.flow .chip { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--tint); color: var(--blue); font-variant-numeric: tabular-nums; }
+.flow .chip.pri { background: var(--amber-bg); color: var(--amber); }
+.flow .chip.walk { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.flow .chip.missed { background: #fff; color: var(--faded); text-decoration: line-through; }
+.flow .empty { font-size: 13px; color: var(--muted); }
+.flow .log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--text-2); }
+.flow .log li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
+.flow .log time { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.flow .stats { font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
+
+/* Activity: a panel that slides in from the right over the page (nothing underneath moves) */
+.flow .f-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; width: min(420px, 92vw); background: #fff; border-radius: 28px 0 0 28px; box-shadow: -24px 0 60px rgba(15,46,92,.22); padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 14px; transform: translateX(calc(100% + 40px)); visibility: hidden; transition: transform .28s ease, visibility 0s linear .28s; }
+.flow .f-drawer.open { transform: none; visibility: visible; transition: transform .28s ease, visibility 0s; }
+.flow .f-drawer .log { flex: 1; min-height: 0; overflow-y: auto; }
+.flow .f-drawer .f-card-head b { flex: 1; }
+.flow .f-drawer-close { width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.flow .f-drawer-close:hover { background: var(--subtle); color: var(--text); }
+.flow .f-drawer-close .ms { font-size: 22px; }
+.flow .f-count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fff; color: var(--blue); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.flow .f-count[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .flow .f-drawer, .flow .f-drawer.open { transition: none; } }
+
+/* Scene text and animations */
+.flow svg text { font-family: 'Figtree', system-ui, sans-serif; }
+.flow .sign-t { font-weight: 800; font-size: 17px; letter-spacing: .06em; fill: var(--sign-ink); text-transform: uppercase; }
+.flow .scr-l { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; fill: var(--screen-ink); }
+.flow .scr-n { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; fill: #fff; }
+.flow .scr-n.calling { fill: var(--s-called); }
+.flow .scr-n.serving { fill: #5BE39B; }
+.flow .scr-flash { fill: var(--s-called); opacity: 0; }
+.flow .scr-flash.on { animation: flow-flash .5s ease-in-out 3; }
+@keyframes flow-flash { 50% { opacity: .35; } }
+.flow .wall-t { font-size: 9.5px; font-weight: 700; fill: var(--muted); }
+.flow .closed-t { font-size: 11px; font-weight: 700; letter-spacing: .12em; fill: var(--muted); }
+.flow .fbadge rect { stroke: #fff; stroke-width: 1.5; }
+.flow .fbadge text { font-size: 10.5px; font-weight: 800; fill: var(--dot-text); font-variant-numeric: tabular-nums; }
+.flow .p-arriving .fbadge rect, .flow .p-leaving .fbadge rect { fill: var(--s-arrive); }
+.flow .p-waiting .fbadge rect, .flow .p-walking .fbadge rect { fill: var(--s-wait); }
+.flow .p-called .fbadge rect { fill: var(--s-called); }
+.flow .p-called .fbadge text { fill: var(--text); } /* gold needs dark text */
+.flow .p-serving .fbadge rect { fill: var(--s-serve); }
+.flow .p-missed .fbadge rect { fill: var(--s-arrive); stroke-dasharray: 3 2; }
+.flow .p-missed { opacity: .55; }
+.flow .pri .fbadge rect { stroke: var(--pri); stroke-width: 2.5; }
+.flow .p-called .fbadge { animation: flow-bob .45s ease-in-out infinite alternate; }
+@keyframes flow-bob { to { transform: translateY(-4px); } }
+.flow .bubble rect { fill: #fff; stroke: var(--s-called); stroke-width: 1.5; }
+.flow .bubble text { font-size: 11.5px; font-weight: 800; fill: var(--text); }
+@media (prefers-reduced-motion: reduce) { .flow .p-called .fbadge, .flow .scr-flash.on { animation: none; } }

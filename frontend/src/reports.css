@@ -1,0 +1,54 @@
+/* Admin → Reports. Built from the Dashboard (kpis, bars, overview tables) and Users (search, rows) styles. */
+.reports { display: flex; flex-direction: column; gap: 20px; }
+.reports .btn-outline { height: 40px; padding: 0 16px; border-radius: 14px; background: #fff; border: 1.5px solid var(--border-2) !important; font-size: 14px; font-weight: 700; color: var(--navy); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.reports .btn-outline:hover:not(:disabled) { background: var(--tint); }
+.reports .btn-outline:disabled { opacity: .5; }
+.reports .btn-outline .ms { font-size: 20px; }
+
+/* One toolbar per tab (tabs, department, range or day, export); stays at the top while scrolling. */
+.reports .rep-toolbar { position: sticky; top: 0; z-index: 5; flex-direction: row; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; box-shadow: 0 8px 24px rgba(15,46,92,.06); }
+.rep-sep { width: 1px; align-self: stretch; background: var(--border); }
+.rep-right { margin-left: auto; }
+.rep-chg { align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--subtle); color: var(--text-3); }
+.rep-chg.up { background: #E4F6EC; color: #137A48; }
+.rep-chg.down { background: var(--err-bg); color: var(--err); }
+.rep-select { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--field); }
+.rep-select .ms { font-size: 20px; color: var(--faint); }
+.rep-select select { height: 100%; border: 0; background: transparent; font-size: 14px; font-weight: 600; color: var(--text); outline: none; min-width: 150px; }
+.rep-dates { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.rep-dates .modal-input, .rep-day .modal-input { height: 40px; width: 160px; }
+.rep-label { margin-left: auto; white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.rep-export { flex: none; }
+.rep-error { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--err); }
+.rep-empty { border-top: 0; height: 200px; display: flex; align-items: center; justify-content: center; }
+.rep-note { font-size: 13px; color: var(--muted); }
+
+.reports .rep-kpis { grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); }
+.rep-kpis .kpi-value { font-size: 30px; }
+.bars.dense { gap: 3px; }
+.rep-bar-btn { padding: 0; background: none; cursor: pointer; border-radius: 10px; }
+.rep-bar-btn:hover div { background: var(--blue); }
+.rep-bar-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.rep-row { display: grid; gap: 12px; align-items: center; padding: 12px; border-top: 1px solid var(--row); font-size: 15px; }
+.rep-row.th { padding: 0 12px 10px; border-top: 0; font-size: 12px; }
+.rep-row small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+.rep-dept { grid-template-columns: 2fr repeat(6, 1fr); min-width: 760px; }
+.rep-dept > span:nth-child(2) small { display: inline; }
+.rep-staff { grid-template-columns: 2fr 1fr 1fr 1fr; min-width: 520px; }
+.rep-who { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.rep-who .ms { font-size: 22px; color: var(--blue); }
+
+.rep-history { gap: 16px; }
+.rep-day { display: flex; align-items: center; gap: 6px; }
+.rep-day b { margin-left: 6px; font-size: 15px; white-space: nowrap; }
+.rep-ticket { grid-template-columns: 1.1fr 1.6fr 1fr 1fr .9fr .9fr 1.6fr 1.4fr; min-width: 980px; font-size: 14px; }
+.rep-num b { font-size: 16px; font-weight: 800; color: var(--navy); }
+.rep-num b.p { color: var(--amber); }
+.rep-dept-cell, .rep-where { min-width: 0; font-weight: 600; }
+.rep-to { margin-top: 4px; }
+.out-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--subtle); color: var(--text-3); white-space: nowrap; }
+.out-pill.served { background: #E4F6EC; color: #137A48; }
+.out-pill.transferred { background: var(--tint); color: var(--blue); }
+.out-pill.no_show, .out-pill.not_closed { background: var(--amber-bg); color: var(--amber); }
+.out-pill.not_called { background: var(--err-bg); color: var(--err); }

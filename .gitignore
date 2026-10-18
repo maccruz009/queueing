@@ -1,0 +1,25 @@
+# Dependencies and builds
+frontend/node_modules
+frontend/dist
+
+# Live data: never in git (backups hold the database, .env, MeshCentral data)
+backups
+ads-backup
+frontend/public/media
+frontend/public/ads/*.mp4
+marketing/*.mp4
+marketing/*.wav
+
+# Secrets and machine-specific files
+.env
+.env.*
+!.env.example
+tools/wol-relay/wol_relay.token
+tools/wol-relay/wol_relay.log
+*.log
+
+# Editor / OS / tool scratch
+.superpowers
+*:Zone.Identifier
+Thumbs.db
+.DS_Store

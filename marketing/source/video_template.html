@@ -1,0 +1,431 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>MMG Queue Video</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js"></script>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const SCENES = __SCENES__;
+const LOGO = __LOGO__;
+const W = 1920, H = 1080, FONT = 'Figtree, Segoe UI, Arial, sans-serif', ICONS = '"Material Symbols Rounded"';
+const NAVY = '#0F2E5C', BLUE = '#1E63D6', SKY = '#8FB8FF';
+const INTRO = 6.4, SCENE = 6.4, OUTRO = 6.4, XO = 0.6, ENTER = 0.95;
+const TOTAL = INTRO + SCENES.length * SCENE + OUTRO;
+const sceneStart = (i) => INTRO + i * SCENE;
+
+const c = document.getElementById('c'), g = c.getContext('2d');
+const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const inOut = (x) => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const out3 = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const in3 = (x) => Math.pow(clamp(x), 3);
+const back = (x) => { x = clamp(x); const k = 1.25; return 1 + (k + 1) * Math.pow(x - 1, 3) + k * Math.pow(x - 1, 2); };
+const appear = (u, at, len = .5) => out3((u - at) / len);
+const DEG = Math.PI / 180;
+
+// ---------- 4x4 matrices (column-major) ----------
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const M = (...a) => new Float32Array(a);
+const persp = (fovy, asp, n, f) => { const t = 1 / Math.tan(fovy / 2); return M(t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0); };
+const tr = (x, y, z) => M(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1);
+const rx = (a) => { const c = Math.cos(a), s = Math.sin(a); return M(1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1); };
+const ry = (a) => { const c = Math.cos(a), s = Math.sin(a); return M(c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1); };
+const rz = (a) => { const c = Math.cos(a), s = Math.sin(a); return M(c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1); };
+const sc = (x, y) => M(x, 0, 0, 0, 0, y, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+const chain = (...ms) => ms.reduce(mul);
+const P = persp(30 * DEG, W / H, .1, 100);
+const CW = 1.45, CH = CW * 9 / 16, DIST = 2.3;
+function project(m, px, py) {
+  const x = m[0] * px + m[4] * py + m[12], y = m[1] * px + m[5] * py + m[13], w = m[3] * px + m[7] * py + m[15];
+  return [(x / w + 1) / 2 * W, (1 - y / w) / 2 * H];
+}
+
+// ---------- WebGL card renderer ----------
+const glc = document.createElement('canvas'); glc.width = W; glc.height = H;
+const gl = glc.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: true });
+let prog, texs = [], logo;
+function initGL(images) {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, `
+    attribute vec2 p; uniform mat4 mvp; varying vec2 uv;
+    void main() { uv = vec2(p.x + .5, .5 - p.y); gl_Position = mvp * vec4(p, 0., 1.); }`));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `
+    precision highp float; varying vec2 uv; uniform sampler2D tex; uniform float alpha, sheen;
+    void main() {
+      vec2 size = vec2(1920., 1080.); float r = 30.;
+      vec2 q = abs(uv - .5) * size - (size * .5 - r);
+      float d = length(max(q, 0.)) - r;
+      float a = (1. - smoothstep(-2., 0., d)) * alpha;
+      vec3 col = texture2D(tex, uv).rgb;
+      float band = uv.x + uv.y * .45 - sheen;
+      col += vec3(.22) * exp(-band * band * 40.);
+      gl_FragColor = vec4(col * a, a);
+    }`));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-.5, -.5, .5, -.5, -.5, .5, .5, .5]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+  texs = images.map((img) => {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    return t;
+  });
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+}
+// cards: [{tex, mvp, alpha, sheen, shadow}] drawn in order, shadows on the 2D canvas underneath
+function drawCards(cards) {
+  for (const k of cards) {
+    if (!k.shadow || k.alpha <= 0) continue;
+    const pts = [[-.48, -.47], [.48, -.47], [.48, .47], [-.48, .47]].map(([x, y]) => project(k.mvp, x, y));
+    g.save(); g.globalAlpha = k.alpha * k.shadow; g.shadowColor = 'rgba(0,4,20,.75)'; g.shadowBlur = 90; g.shadowOffsetY = 45;
+    g.fillStyle = '#04102a'; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); g.restore();
+  }
+  gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  const uM = gl.getUniformLocation(prog, 'mvp'), uA = gl.getUniformLocation(prog, 'alpha'), uS = gl.getUniformLocation(prog, 'sheen');
+  for (const k of cards) {
+    if (k.alpha <= 0) continue;
+    gl.bindTexture(gl.TEXTURE_2D, texs[k.tex]);
+    gl.uniformMatrix4fv(uM, false, k.mvp); gl.uniform1f(uA, k.alpha); gl.uniform1f(uS, k.sheen ?? -5);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  g.drawImage(glc, 0, 0);
+}
+
+// ---------- background: drifting light, dot grid, particles ----------
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function background(t) {
+  const lg = g.createLinearGradient(0, 0, W, H);
+  lg.addColorStop(0, '#061430'); lg.addColorStop(.5, '#0B2550'); lg.addColorStop(1, '#071a3c');
+  g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  const blobs = [
+    ['30,99,214', .55, 760, W * .22 + Math.sin(t * .21) * 320, H * .3 + Math.cos(t * .17) * 200],
+    ['0,170,255', .25, 640, W * .82 + Math.cos(t * .15) * 260, H * .72 + Math.sin(t * .23) * 180],
+    ['122,92,255', .22, 580, W * .58 + Math.sin(t * .12 + 1) * 360, H * .12 + Math.cos(t * .19) * 160],
+  ];
+  for (const [rgb, a, r, x, y] of blobs) {
+    const rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, `rgba(${rgb},${a})`); rg.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  }
+  g.fillStyle = 'rgba(160,190,255,.09)';
+  const off = (t * 14) % 48;
+  for (let y = -48 + off; y < H; y += 48) for (let x = -48 + off; x < W; x += 48) g.fillRect(x, y, 2.4, 2.4);
+  for (let i = 0; i < 46; i++) {
+    const sp = .4 + rnd(i) * 1.2, r = 1.2 + rnd(i + 50) * 3;
+    const x = (rnd(i + 100) * W + Math.sin(t * .5 + i) * 30 + W) % W;
+    const y = H + 60 - ((rnd(i + 200) * (H + 120) + t * 38 * sp) % (H + 120));
+    g.fillStyle = `rgba(170,205,255,${.12 + rnd(i + 300) * .3})`;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+}
+
+// ---------- text helpers ----------
+function text(str, x, y, size, weight, color, alpha = 1, align = 'center', font = FONT) {
+  if (alpha <= 0) return;
+  g.save(); g.globalAlpha *= alpha; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'alphabetic';
+  g.font = `${weight} ${size}px ${font}`; g.fillText(str, x, y); g.restore();
+}
+function rrect(x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function popText(str, x, y, size, color, u, at, len = .32) {
+  const k = clamp((u - at) / len); if (k <= 0) return;
+  g.save(); g.globalAlpha *= out3(k); g.translate(x, y); const s = lerp(1.45, 1, back(k)); g.scale(s, s);
+  text(str, 0, 0, size, 800, color); g.restore();
+}
+
+// ---------- camera presets ----------
+const BASE = { x: 0, y: .13, z: 0, rx: 0, ry: 0, rz: 0, s: 1, a: 1 };
+const PRESETS = {
+  A: { from: { x: .2, rx: 7, ry: -20 }, to: { x: .16, rx: 4, ry: -8, z: .1 }, enter: { x: 3.4, ry: -60, z: -.8 }, exit: { x: -3.6, ry: 40, z: -.5 } },
+  B: { from: { x: -.2, rx: 7, ry: 20 }, to: { x: -.16, rx: 4, ry: 8, z: .1 }, enter: { x: -3.4, ry: 60, z: -.8 }, exit: { x: 3.6, ry: -40, z: -.5 } },
+  C: { from: { rx: 26, z: -.2 }, to: { rx: 9, z: .08 }, enter: { y: -2.4, rx: 75 }, exit: { y: 2.6, rx: -35 } },
+  D: { from: { z: -.35, ry: -9, rz: -2.5, rx: 5 }, to: { z: .12, ry: 7, rz: 1 }, enter: { z: -8, rz: 28, a: 0 }, exit: { z: 2.2, a: 0 } },
+};
+const mix = (p, q, k) => Object.fromEntries(Object.keys(p).map((key) => [key, lerp(p[key], q[key], k)]));
+function pose(preset, u) {
+  const pr = PRESETS[preset];
+  const from = { ...BASE, ...pr.from }, to = { ...from, ...pr.to };
+  let p = mix(from, to, inOut(u / SCENE));
+  const ent = { ...p, ...pr.enter }, ex = { ...p, ...pr.exit };
+  p = mix(ent, p, preset === 'D' ? out3(u / ENTER) : back(u / ENTER));
+  if (u > SCENE) p = mix(p, ex, in3((u - SCENE) / XO));
+  p.y += Math.sin(u * 1.3) * .008;
+  return p;
+}
+const cardMvp = (p) => chain(P, tr(p.x, p.y, p.z - DIST), ry(p.ry * DEG), rx(p.rx * DEG), rz(p.rz * DEG), sc(CW * p.s, CH * p.s));
+
+// ---------- the 3D wall of screenshots (intro and outro) ----------
+function wallCards(t, alpha) {
+  const cards = [], drift = -t * .07, s = .4;
+  for (let row = -1; row <= 1; row++) for (let col = -4; col <= 4; col++) {
+    const idx = ((col + 8) * 3 + row + 1) % SCENES.length;
+    const x = col * .66 + (row % 2 ? .33 : 0) + drift % .66;
+    const m = chain(P, tr(0, -.02, -2.5), ry(-24 * DEG), rx(16 * DEG), tr(x, row * .4, 0), sc(CW * s, CH * s));
+    cards.push({ tex: idx, mvp: m, alpha, shadow: .6 });
+  }
+  return cards;
+}
+
+// ---------- overlays ----------
+function pulse(m, px, py, u, at) {
+  if (u < at) return;
+  const [x, y] = project(m, px / 1920 - .5, .5 - py / 1080);
+  const k = appear(u, at, .4);
+  g.save();
+  for (let i = 0; i < 3; i++) {
+    const ph = ((u - at) / 1.5 + i / 3) % 1;
+    g.globalAlpha = k * (1 - ph) * .9; g.strokeStyle = i % 2 ? '#ffffff' : '#5EA0FF'; g.lineWidth = 7 * (1 - ph) + 2; g.shadowColor = '#5EA0FF'; g.shadowBlur = 18;
+    g.beginPath(); g.arc(x, y, 70 + ph * 110, 0, Math.PI * 2); g.stroke();
+  }
+  g.restore();
+}
+
+function chip(ch, i, n, preset, u) {
+  const at = 1.15 + i * .45, k = clamp((u - at) / .45);
+  if (k <= 0) return;
+  const exitK = u > SCENE - .1 ? in3((u - SCENE + .1) / .4) : 0;
+  const [icon, label, num] = ch;
+  const counting = typeof num === 'number';
+  g.save(); g.font = `700 32px ${FONT}`;
+  const tw = counting ? Math.max(g.measureText(String(num)).width + 40, (g.font = `600 24px ${FONT}`, g.measureText(label).width)) : g.measureText(label).width;
+  const w = tw + 128, h = counting ? 104 : 84;
+  const left = preset === 'B' ? false : preset === 'A' ? true : i % 2 === 0;
+  const y = (preset === 'C' || preset === 'D' ? 210 + i * 175 : 250 + i * 140) + Math.sin(u * 1.7 + i * 1.3) * 7;
+  const x = left ? 90 : W - 90 - w;
+  g.translate(x + (left ? 0 : w), y + h / 2);
+  const s = lerp(.55, 1, back(k)) * (1 - exitK * .3);
+  g.scale(s, s); g.rotate(lerp(left ? -.12 : .12, 0, out3(k)));
+  g.translate(left ? 0 : -w, -h / 2);
+  g.globalAlpha = out3(k) * (1 - exitK);
+  g.shadowColor = 'rgba(0,10,40,.45)'; g.shadowBlur = 36; g.shadowOffsetY = 14;
+  g.fillStyle = '#ffffff'; rrect(0, 0, w, h, h / 2); g.fill();
+  g.shadowColor = 'transparent';
+  g.fillStyle = '#E3EDFF'; g.beginPath(); g.arc(h / 2, h / 2, h / 2 - 12, 0, Math.PI * 2); g.fill();
+  g.fillStyle = BLUE; g.font = `${counting ? 44 : 38}px ${ICONS}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(icon, h / 2, h / 2 + 1);
+  g.textAlign = 'left';
+  if (counting) {
+    const v = Math.round(num * out3((u - at - .1) / 1.2));
+    g.fillStyle = '#52627A'; g.font = `600 24px ${FONT}`; g.textBaseline = 'alphabetic'; g.fillText(label, h + 4, 40);
+    g.fillStyle = NAVY; g.font = `800 46px ${FONT}`; g.fillText(String(v), h + 4, 86);
+  } else {
+    g.fillStyle = NAVY; g.font = `700 32px ${FONT}`; g.fillText(label, h + 4, h / 2 + 2);
+  }
+  g.restore();
+}
+
+function caption(s, i, u) {
+  const out = u > SCENE - .15 ? in3((u - SCENE + .15) / .45) : 0;
+  const shade = g.createLinearGradient(0, 760, 0, H);
+  shade.addColorStop(0, 'rgba(5,16,40,0)'); shade.addColorStop(.5, 'rgba(5,16,40,.7)'); shade.addColorStop(1, 'rgba(5,16,40,.85)');
+  g.save(); g.globalAlpha = appear(u, .3, .6) * (1 - out); g.fillStyle = shade; g.fillRect(0, 760, W, H - 760); g.restore();
+
+  g.save(); g.globalAlpha = 1 - out; g.translate(-out * 120, 0);
+  // tag pill wipes open
+  const a = appear(u, .45, .5);
+  g.font = `800 26px ${FONT}`;
+  const label = `${String(i + 1).padStart(2, '0')}   ${s.tag.toUpperCase()}`;
+  const pw = (g.measureText(label).width + 48) * a;
+  if (pw > 2) {
+    g.save(); rrect(96, 846, pw, 48, 24); g.clip();
+    g.fillStyle = BLUE; g.fillRect(96, 846, pw, 48);
+    g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(label, 120, 871); g.restore();
+  }
+  // title: each word rises in
+  g.font = `800 76px ${FONT}`;
+  let x = 96;
+  const words = s.title.split(' ');
+  words.forEach((word, wi) => {
+    const k = clamp((u - .6 - wi * .075) / .45);
+    const w = g.measureText(word + ' ').width;
+    if (k > 0) {
+      g.save(); g.beginPath(); g.rect(x - 4, 880, w + 8, 100); g.clip();
+      text(word, x, 960 + 70 * (1 - out3(k)), 76, 800, wi === words.length - 1 ? SKY : '#fff', 1, 'left');
+      g.restore();
+    }
+    x += w;
+  });
+  text(s.sub, 96, 1022 + 16 * (1 - appear(u, 1.1)), 38, 500, '#C9D8F2', appear(u, 1.1), 'left');
+  g.restore();
+
+  const p = (i + clamp(u / SCENE)) / SCENES.length;
+  g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(0, H - 6, W, 6);
+  g.fillStyle = BLUE; g.fillRect(0, H - 6, W * p, 6);
+}
+
+function streak(t) {
+  // a diagonal light sweep at every cut
+  for (let i = 0; i <= SCENES.length; i++) {
+    const k = (t - (sceneStart(i) - .35)) / .8;
+    if (k < 0 || k > 1) continue;
+    const x = lerp(-700, W + 700, inOut(k));
+    g.save(); g.globalCompositeOperation = 'lighter'; g.translate(x, H / 2); g.rotate(18 * DEG);
+    const lg = g.createLinearGradient(-200, 0, 200, 0);
+    lg.addColorStop(0, 'rgba(120,170,255,0)'); lg.addColorStop(.5, 'rgba(160,200,255,.32)'); lg.addColorStop(1, 'rgba(120,170,255,0)');
+    g.fillStyle = lg; g.fillRect(-200, -H, 400, H * 2); g.restore();
+  }
+}
+
+function drawLogo(cx, cy, h, alpha, scale = 1) {
+  if (alpha <= 0) return;
+  const w = h * logo.width / logo.height;
+  g.save(); g.globalAlpha *= alpha; g.translate(cx, cy); g.scale(scale, scale);
+  g.drawImage(logo, -w / 2, -h / 2, w, h); g.restore();
+}
+function burst(cx, cy, u, at) {
+  if (u < at) return;
+  const k = (u - at) / 1.1; if (k > 1) return;
+  g.save();
+  for (let i = 0; i < 2; i++) {
+    const kk = clamp(k - i * .18); if (kk <= 0) continue;
+    g.globalAlpha = (1 - kk) * .8; g.strokeStyle = i ? SKY : '#fff'; g.lineWidth = 10 * (1 - kk) + 1;
+    g.beginPath(); g.arc(cx, cy, 60 + out3(kk) * 520, 0, Math.PI * 2); g.stroke();
+  }
+  for (let r = 0; r < 14; r++) {
+    const ang = r / 14 * Math.PI * 2, d0 = 120 + out3(k) * 260, d1 = d0 + 70 * (1 - k);
+    g.globalAlpha = 1 - k; g.strokeStyle = r % 2 ? SKY : '#fff'; g.lineWidth = 5; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx + Math.cos(ang) * d0, cy + Math.sin(ang) * d0); g.lineTo(cx + Math.cos(ang) * d1, cy + Math.sin(ang) * d1); g.stroke();
+  }
+  g.restore();
+}
+
+function intro(t) {
+  const u = t;
+  // kinetic questions
+  const qs = [['Long lines?', '#fff'], ['Crowded lobby?', '#fff'], ['Missed your number?', '#fff'], ['Not anymore.', SKY]];
+  qs.forEach(([q, col], i) => {
+    const at = .02 + i * .8, end = at + .8;   // one per music stab (every 2 beats)
+    if (u < at || u > end + .2) return;
+    const out = clamp((u - end + .12) / .25);
+    g.save(); g.globalAlpha = 1 - out; g.translate(0, -out * 80);
+    popText(q, W / 2, H / 2 + 45, i === 3 ? 150 : 130, col, u, at);
+    g.restore();
+  });
+  // the reveal
+  const R = 3.2;   // the music drop
+  if (u >= R) {
+    drawCards(wallCards(t, appear(u, R, .8)));
+    g.save(); g.globalAlpha = appear(u, R, .8);
+    const vg = g.createRadialGradient(W / 2, H / 2, 150, W / 2, H / 2, W * .7);
+    vg.addColorStop(0, 'rgba(6,20,48,.82)'); vg.addColorStop(1, 'rgba(6,20,48,.55)');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
+    const fl = 1 - clamp((u - R) / .45);
+    if (fl > 0) { g.save(); g.globalAlpha = fl * .9; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.restore(); }
+    burst(W / 2, 360, u, R + .1);
+    const k = clamp((u - R - .05) / .6);
+    drawLogo(W / 2, 360, 210, out3(k), lerp(.4, 1, back(k)));
+    popText('Medical Mission Group Hospital', W / 2, 600, 84, '#fff', u, R + .45, .4);
+    const d = appear(u, R + .9);
+    g.save(); g.globalAlpha = d; g.fillStyle = BLUE; g.fillRect(W / 2 - 80 * d, 648, 160 * d, 7); g.restore();
+    text('Queueing made simple', W / 2, 735 + 20 * (1 - d), 50, 600, '#BFD3F5', d);
+  }
+}
+
+function outro(u, t) {
+  drawCards(wallCards(t, appear(u, 0, .6)));
+  g.save(); g.globalAlpha = appear(u, 0, .6); g.fillStyle = 'rgba(6,20,48,.84)'; g.fillRect(0, 0, W, H); g.restore();
+  burst(W / 2, 250, u, .2);
+  const k = clamp((u - .15) / .6);
+  drawLogo(W / 2, 250, 150, out3(k), lerp(.4, 1, back(k)));
+  popText('Get your number.', W / 2, 500, 88, '#fff', u, .6);
+  popText('Watch the screen.', W / 2, 610, 88, '#fff', u, 1.1);
+  popText('We’ll call you.', W / 2, 720, 96, SKY, u, 1.6);
+  const f = appear(u, 2.4);
+  text('MMG Hospital Queueing System', W / 2, 880 + 16 * (1 - f), 38, 700, '#BFD3F5', f);
+  if (u > OUTRO - .9) { g.save(); g.globalAlpha = clamp((u - (OUTRO - .9)) / .9); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.restore(); }
+}
+
+function drawAt(t) {
+  g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  background(t);
+  if (t < INTRO + XO) {
+    const fade = 1 - clamp((t - INTRO) / XO);
+    g.save(); g.globalAlpha = fade; intro(t); g.restore();
+  }
+  // scenes: the leaving card and the arriving card are both drawn during a cut
+  const live = [];
+  SCENES.forEach((s, i) => { const u = t - sceneStart(i); if (u >= 0 && u < SCENE + XO) live.push([s, i, u]); });
+  for (const [s, i, u] of live) {
+    const p = pose(s.preset, u), m = cardMvp(p);
+    drawCards([{ tex: i, mvp: m, alpha: p.a, shadow: 1, sheen: lerp(-1, 2.2, clamp((u - .5) / 1.4)) }]);
+    if (s.pulse && u < SCENE) pulse(m, s.pulse[0], s.pulse[1], u, 1.5);
+  }
+  for (const [s, i, u] of live) {
+    s.chips.forEach((ch, ci) => chip(ch, ci, s.chips.length, s.preset, u));
+    caption(s, i, u);
+  }
+  const ou = t - sceneStart(SCENES.length);
+  if (ou >= 0) outro(ou, t);
+  streak(t);
+  g.restore();
+}
+
+async function ready() {
+  await Promise.all(['500 40px Figtree', '600 40px Figtree', '700 40px Figtree', '800 40px Figtree'].map((f) => document.fonts.load(f)));
+  await document.fonts.load(`40px ${ICONS}`, 'alarm');
+  logo = await load(LOGO);
+  initGL(await Promise.all(SCENES.map((s) => load(s.src))));
+  drawAt(0);
+  return { total: TOTAL, figtree: document.fonts.check('800 40px Figtree'), icons: document.fonts.check(`40px ${ICONS}`) };
+}
+
+// Renders every frame at exact times (not real time) and encodes H.264 into a proper MP4.
+async function encodeMp4() {
+  const FPS = 30, frames = Math.round(TOTAL * FPS);
+  const config = { codec: 'avc1.640028', width: W, height: H, bitrate: 5e6, framerate: FPS, avc: { format: 'avc' } };
+  const support = await VideoEncoder.isConfigSupported(config);
+  if (!support.supported) throw new Error('H.264 encoder not supported');
+  const { buf, peak, rms } = await buildMusic();
+  window.__wav = wavBase64(buf);
+  let acodec = { enc: 'mp4a.40.2', mux: 'aac' };
+  const aconf = (c) => ({ codec: c, sampleRate: SR, numberOfChannels: 2, bitrate: 192000 });
+  if (!(await AudioEncoder.isConfigSupported(aconf(acodec.enc))).supported) acodec = { enc: 'opus', mux: 'opus' };
+  const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: 'avc', width: W, height: H, frameRate: FPS },
+    audio: { codec: acodec.mux, numberOfChannels: 2, sampleRate: SR }, fastStart: 'in-memory' });
+  let err = null;
+  const aenc = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: (e) => { err = e; } });
+  aenc.configure(aconf(acodec.enc));
+  const L = buf.getChannelData(0), Rc = buf.getChannelData(1);
+  for (let i = 0; i < buf.length; i += 1024) {
+    const n = Math.min(1024, buf.length - i), data = new Float32Array(n * 2);
+    data.set(L.subarray(i, i + n), 0); data.set(Rc.subarray(i, i + n), n);
+    const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(i / SR * 1e6), data });
+    aenc.encode(ad); ad.close();
+  }
+  await aenc.flush();
+  if (err) throw err;
+  const enc = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: (e) => { err = e; } });
+  enc.configure(config);
+  for (let i = 0; i < frames; i++) {
+    drawAt(i / FPS);
+    const f = new VideoFrame(c, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    enc.encode(f, { keyFrame: i % (FPS * 2) === 0 });
+    f.close();
+    while (enc.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 5));
+    if (err) throw err;
+  }
+  await enc.flush();
+  muxer.finalize();
+  const bytes = new Uint8Array(muxer.target.buffer);
+  let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  window.__vid = btoa(bin);
+  return { bytes: bytes.length, frames, audio: acodec.mux, peak: +peak.toFixed(3), rms: +rms.toFixed(3) };
+}
+__MUSIC__
+window.ready = ready; window.drawAt = drawAt; window.encodeMp4 = encodeMp4;
+</script>
+</body></html>

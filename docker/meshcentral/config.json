@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Ylianst/MeshCentral/master/meshcentral-config-schema.json",
+  "settings": {
+    "cert": "192.168.30.204",
+    "port": 4430,
+    "redirPort": 0,
+    "AgentPong": 300,
+    "SelfUpdate": false,
+    "AllowFraming": false,
+    "WebRTC": false,
+    "plugins": { "enabled": false }
+  },
+  "domains": {
+    "": {
+      "title": "MMG Hospital",
+      "title2": "TV PCs",
+      "NewAccounts": false,
+      "minify": true,
+      "localSessionRecording": false
+    }
+  }
+}

@@ -1,0 +1,113 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: mwc_queue_app
+    restart: unless-stopped
+    # HR's API is reached through the host (HR_API_URL), not HR's Docker network.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8023:8000"
+    # php artisan serve is single-threaded by default: one slow request (a big
+    # media upload) would stall every board, kiosk and staff screen. Workers
+    # need --no-reload, so restart this container after editing backend/.env.
+    command: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+    environment:
+      PHP_CLI_SERVER_WORKERS: 8
+    volumes:
+      - ./backend:/var/www/html
+      # Uploaded ad media is written here and served by Vite at /media/… (Range support).
+      - ./frontend/public/media:/var/www/html/public_media
+      - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/zz-uploads.ini:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # Laravel's scheduler: runs routes/console.php's schedule every minute (auto wake of
+  # TVs and kiosks). The server PC must be on for scheduled wakes to happen.
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: mwc_queue_scheduler
+    restart: unless-stopped
+    # HR's API is reached through the host (HR_API_URL), not HR's Docker network.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: php artisan schedule:work
+    volumes:
+      - ./backend:/var/www/html
+      - ./frontend/public/media:/var/www/html/public_media
+      - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/zz-uploads.ini:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  node:
+    image: node:22-alpine
+    container_name: mwc_queue_node
+    restart: unless-stopped
+    working_dir: /app
+    user: "1000:1000"
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "5193:5193"
+    volumes:
+      - ./frontend:/app
+
+  mysql:
+    image: mariadb:10.11
+    container_name: mwc_queue_mysql
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Manila
+      MARIADB_DATABASE: mwc_queueing
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-secret}
+    ports:
+      - "127.0.0.1:3310:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: mwc_queue_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    ports:
+      - "127.0.0.1:8084:80"
+    depends_on:
+      - mysql
+
+  # Remote desktop / power for the TV PCs (Admin → Displays → Remote, Restart, Shut down).
+  # Agents on the TV PCs connect to https://192.168.30.204:4430. Built-in NeDB database.
+  # Settings are in docker/meshcentral/config.json (the image's env vars only apply to a
+  # generated config, so they're not used). Changing "cert" means regenerating the
+  # certificates, which breaks installed agents: don't change it casually.
+  meshcentral:
+    image: ghcr.io/ylianst/meshcentral:1.2.6
+    container_name: mwc_queue_meshcentral
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Manila
+    ports:
+      - "4430:4430"
+    volumes:
+      - meshcentral_data:/opt/meshcentral/meshcentral-data
+      - ./docker/meshcentral/config.json:/opt/meshcentral/meshcentral-data/config.json:ro
+      - meshcentral_files:/opt/meshcentral/meshcentral-files
+      - meshcentral_backups:/opt/meshcentral/meshcentral-backups
+
+volumes:
+  mysql_data:
+  meshcentral_data:
+  meshcentral_files:
+  meshcentral_backups:

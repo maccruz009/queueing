@@ -1,0 +1,221 @@
+/* Patient kiosk — values from Hospital Queue Kiosk v2.dc.html */
+.kiosk { min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(180deg,#1E63D6 0px,#4C86E4 260px,#DCE7F7 460px,#F4F7FB 620px); user-select: none; -webkit-tap-highlight-color: transparent; }
+.kiosk.welcome { background: linear-gradient(180deg,#1E63D6 0%,#2F6FDB 55%,#5A90E6 72%,#DCE7F7 90%,#F4F7FB 100%); }
+.kiosk h1 { margin: 0; }
+
+.k-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 20px clamp(20px,4vw,56px); }
+.k-brand { display: flex; align-items: center; gap: 14px; color: #fff; text-align: left; }
+.k-brand img { height: 40px; width: auto; display: block; flex: none; }
+.k-brand div { display: flex; flex-direction: column; gap: 2px; }
+.k-brand b { font-size: 19px; font-weight: 700; }
+.k-brand span { font-size: 14px; opacity: .85; }
+.k-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.k-pill { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.2); color: #fff; font-size: 15px; font-weight: 600; }
+.k-pill .ms { font-size: 20px; }
+
+.k-main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px,4vw,56px) 40px; display: flex; flex-direction: column; }
+
+/* Welcome */
+.k-welcome { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,440px),1fr)); gap: 40px; align-items: center; padding-top: clamp(24px,6vh,72px); }
+.k-hero { display: flex; flex-direction: column; gap: 18px; color: #fff; }
+.k-hero > span { font-size: 22px; opacity: .9; }
+.k-hero h1 { font-size: clamp(40px,5vw,64px); font-weight: 700; line-height: 1.05; letter-spacing: -1.2px; text-wrap: balance; }
+.k-hero p { margin: 0; font-size: 19px; line-height: 1.5; opacity: .92; max-width: 460px; text-wrap: pretty; }
+.k-tabbed { position: relative; margin-top: 24px; }
+.k-tabbed::before, .k-tabbed::after { content: ''; position: absolute; height: 40px; }
+.k-tabbed::before { left: 44px; right: 44px; top: -24px; border-radius: 28px 28px 0 0; background: rgba(255,255,255,.45); }
+.k-tabbed::after { left: 22px; right: 22px; top: -12px; border-radius: 30px 30px 0 0; background: rgba(255,255,255,.7); }
+.k-steps-card { position: relative; z-index: 1; background: #fff; border-radius: 32px; padding: clamp(24px,3vw,40px); box-shadow: 0 20px 50px rgba(15,46,92,.12); display: flex; flex-direction: column; gap: 28px; }
+.k-steps-title { font-size: 22px; font-weight: 700; }
+.k-step-rows { display: flex; flex-direction: column; gap: 12px; }
+.k-step-row { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1.5px solid var(--border); border-radius: 20px; }
+.k-step-row > div:last-child { display: flex; flex-direction: column; gap: 2px; }
+.k-step-row > div:last-child span { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 1px; }
+.k-step-row > div:last-child b { font-size: 18px; font-weight: 600; }
+.k-circle { width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--tint); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+.k-circle .ms { font-size: 28px; }
+.k-circle.lg { width: 56px; height: 56px; }
+.k-circle.lg .ms { font-size: 30px; }
+.k-cta { background: var(--blue); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(30,99,214,.32); transition: background .2s, transform .1s; }
+.k-cta:hover:not(:disabled) { background: var(--blue-hover); }
+.k-cta:active:not(:disabled) { transform: scale(.98); }
+.k-start { height: 72px; border-radius: 22px; font-size: 22px; gap: 12px; }
+.k-start .ms { font-size: 28px; }
+
+/* Flow bar */
+.k-flow-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 16px; }
+.k-back { height: 52px; padding: 0 24px 0 16px; border-radius: 999px; background: rgba(255,255,255,.22); color: #fff; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.k-back:hover { background: rgba(255,255,255,.32); }
+.k-back .ms { font-size: 24px; }
+.k-stepper { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.k-stepper-item { display: flex; align-items: center; gap: 8px; }
+.k-stepper-pill { display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 8px; border-radius: 999px; background: rgba(255,255,255,.18); color: #fff; font-size: 15px; font-weight: 600; }
+.k-stepper-pill span { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.25); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+.k-stepper-pill.cur { background: #fff; color: var(--navy); }
+.k-stepper-pill.cur span { background: var(--blue); color: #fff; }
+.k-stepper-pill.done span { background: #fff; color: var(--blue); }
+.k-stepper-sep { width: 24px; height: 2px; background: rgba(255,255,255,.5); }
+
+/* Shared step screen */
+.k-screen { display: flex; flex-direction: column; }
+.k-screen-head { padding: 36px 0; color: #fff; display: flex; flex-direction: column; gap: 10px; }
+.k-screen-head h1 { font-size: clamp(32px,4vw,48px); font-weight: 700; letter-spacing: -.8px; line-height: 1.1; }
+.k-screen-head > span, .k-sub-row > span { font-size: 18px; opacity: .92; }
+.k-sub-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.k-type-chip { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 999px; background: rgba(255,255,255,.2); font-size: 15px; font-weight: 600; }
+.k-type-chip .ms { font-size: 20px; }
+.k-type-chip button { padding: 5px 12px; border-radius: 999px; background: #fff; color: var(--blue); font-size: 13px; font-weight: 600; }
+.k-panel { background: #fff; border-radius: 32px; padding: clamp(20px,3vw,36px); box-shadow: 0 10px 40px rgba(15,46,92,.08); display: flex; flex-direction: column; gap: 24px; }
+.k-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; }
+.k-note.center { justify-content: center; text-align: center; }
+.k-note .ms { font-size: 20px; }
+.k-error { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 16px; background: var(--err-bg); color: var(--err); font-size: 16px; font-weight: 600; }
+.k-error .ms { font-size: 22px; }
+
+/* Patient type */
+.k-types { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 16px; }
+.k-type { background: #fff; border: 1.5px solid var(--border); color: var(--text); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; text-align: left; transition: background .2s, color .2s, border-color .2s, transform .15s; min-height: 240px; }
+.k-type:hover { border-color: var(--blue); }
+.k-type.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.k-type-top { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; }
+.k-type-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--tint); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+.k-type-icon .ms { font-size: 40px; }
+.k-type.on .k-type-icon { background: rgba(255,255,255,.14); color: #fff; }
+.k-radio { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--disabled); display: flex; align-items: center; justify-content: center; color: var(--navy); }
+.k-radio .ms { font-size: 22px; font-weight: 700; }
+.k-type.on .k-radio { border-color: #fff; background: #fff; }
+.k-type-text { display: flex; flex-direction: column; gap: 8px; }
+.k-type-text > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.k-type-text b { font-size: 26px; font-weight: 700; }
+.k-type-text > span { font-size: 15px; line-height: 1.4; opacity: .78; }
+.k-priority { padding: 4px 12px; border-radius: 999px; background: var(--amber-bg); color: var(--amber); font-size: 12px; font-weight: 700; letter-spacing: .5px; }
+.k-type-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+
+/* Department */
+.k-depts { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,230px),1fr)); gap: 16px; }
+.k-dept { background: #fff; border: 1.5px solid var(--border); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: left; color: var(--text); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.k-dept:hover:not(:disabled) { border-color: var(--blue); box-shadow: 0 10px 24px rgba(30,99,214,.12); transform: translateY(-2px); }
+.k-dept:active:not(:disabled) { background: var(--navy); color: #fff; }
+.k-dept:disabled { opacity: .6; cursor: progress; }
+.k-dept-top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.k-dept-arrow { font-size: 24px; color: var(--faint); }
+.k-dept-text { display: flex; flex-direction: column; gap: 4px; }
+.k-dept-text b { font-size: 19px; font-weight: 700; line-height: 1.2; }
+.k-dept-text span { font-size: 14px; color: var(--muted); }
+.k-dept:active:not(:disabled) .k-dept-text span { color: inherit; }
+.k-waiting { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--subtle); color: var(--text-2); font-size: 13px; font-weight: 600; }
+.k-waiting .ms { font-size: 17px; }
+
+/* Ticket */
+.k-ticket-screen { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,400px),1fr)); gap: 40px; align-items: start; padding-top: 36px; }
+.k-status { display: flex; flex-direction: column; gap: 14px; color: #fff; padding-top: 12px; }
+.k-status > .k-status-icon { font-size: 48px; opacity: 1; }
+.k-status h1 { font-size: clamp(32px,4vw,48px); font-weight: 700; letter-spacing: -.8px; line-height: 1.1; }
+.k-status > span { font-size: 18px; opacity: .92; }
+.k-instructions { margin-top: 28px; background: #fff; border-radius: 28px; padding: 24px; box-shadow: 0 10px 40px rgba(15,46,92,.08); display: flex; flex-direction: column; gap: 16px; color: var(--text); }
+.k-proceed { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+.k-proceed .ms { font-size: 24px; color: var(--blue); }
+.k-proceed strong { color: var(--text); }
+.k-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.k-reprint { flex: 1; min-width: 140px; height: 60px; border-radius: 18px; background: #fff; border: 1.5px solid var(--border-2) !important; color: var(--text); font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.k-reprint:hover { border-color: var(--blue) !important; }
+.k-reprint .ms { font-size: 24px; }
+.k-done { flex: 2; min-width: 180px; height: 60px; border-radius: 18px; background: var(--blue); color: #fff; font-size: 18px; font-weight: 700; box-shadow: 0 12px 28px rgba(30,99,214,.32); }
+.k-done:hover { background: var(--blue-hover); }
+.k-countdown { text-align: center; font-size: 14px; color: var(--muted); }
+.k-printer { display: flex; flex-direction: column; align-items: center; }
+.k-slot { width: 100%; max-width: 480px; height: 24px; border-radius: 12px; background: var(--navy); box-shadow: inset 0 4px 8px rgba(0,0,0,.35); position: relative; z-index: 2; }
+.k-paper-window { width: 92%; max-width: 440px; overflow: hidden; margin-top: -12px; position: relative; z-index: 1; }
+.k-paper { transition: transform 2s cubic-bezier(.3,.7,.2,1); padding-top: 12px; }
+.k-ticket { background: #fff; border-radius: 0 0 28px 28px; box-shadow: 0 20px 44px rgba(15,46,92,.16); padding: 32px 32px 28px; display: flex; flex-direction: column; align-items: center; }
+.k-ticket-brand { display: flex; align-items: center; gap: 10px; }
+.k-ticket-brand img { height: 24px; width: auto; display: block; }
+.k-ticket-brand span { font-size: 16px; font-weight: 700; color: var(--text); }
+.k-ticket-label { margin-top: 24px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 2.5px; }
+.k-ticket-no { margin-top: 4px; font-size: clamp(64px,9vw,92px); font-weight: 800; letter-spacing: -2.5px; line-height: 1; color: var(--navy); white-space: nowrap; }
+.k-ticket-chips { margin-top: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.k-chip { padding: 6px 14px; border-radius: 999px; background: var(--tint); color: var(--blue); font-size: 14px; font-weight: 700; }
+.k-chip.p { background: var(--amber-bg); color: var(--amber); }
+.k-dash { width: 100%; margin: 28px 0 22px; border-top: 2px dashed var(--border-2); }
+.k-ticket-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+.k-ticket-grid > div { display: flex; flex-direction: column; gap: 3px; }
+.k-ticket-grid span { font-size: 13px; color: var(--muted); }
+.k-ticket-grid b { font-size: 16px; font-weight: 700; }
+.k-ticket-foot { margin-top: 24px; font-size: 12px; color: var(--faint); text-align: center; }
+
+/* Screen transitions. Fill "backwards" (not "both") so a finished animation lets go of
+   transform: .k-dept's hover lift and .k-type's press scale keep working. */
+@keyframes k-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes k-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes k-fade { from { opacity: 0; } to { opacity: 1; } }
+.k-welcome, .k-flow-bar { animation: k-fade .3s ease backwards; }
+.k-hero { animation: k-up .55s cubic-bezier(.2,.7,.2,1) backwards; }
+.k-tabbed { animation: k-up .6s cubic-bezier(.2,.7,.2,1) .12s backwards; }
+.k-screen-head, .k-status { animation: k-up .45s cubic-bezier(.2,.7,.2,1) backwards; }
+.k-panel { animation: k-up .5s cubic-bezier(.2,.7,.2,1) .06s backwards; }
+.k-instructions { animation: k-up .5s cubic-bezier(.2,.7,.2,1) backwards; }
+.k-printer { animation: k-up .5s cubic-bezier(.2,.7,.2,1) .08s backwards; }
+/* Cards one after another; --i is the card's position (set in KioskPage). */
+.k-type { animation: k-in .45s cubic-bezier(.2,.7,.2,1) calc(.12s + var(--i, 0) * .06s) backwards; }
+.k-type:active { transform: scale(.98); }
+.k-dept { animation: k-in .45s cubic-bezier(.2,.7,.2,1) calc(.12s + var(--i, 0) * .05s) backwards; }
+.k-stepper-pill, .k-stepper-pill span { transition: background .35s, color .35s; }
+@media (prefers-reduced-motion: reduce) {
+  .kiosk *, .kiosk *::before, .kiosk *::after { animation: none !important; transition: none !important; }
+}
+
+.k-footer { padding: 16px clamp(20px,4vw,56px) 24px; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: 14px; text-align: center; }
+.k-footer .ms { font-size: 20px; color: var(--blue); }
+
+/* Pairing + Identify (managed kiosks, Admin → Kiosks) */
+.k-pair-scrim, .k-identify { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; }
+.k-pair-scrim { background: rgba(11,27,51,.82); }
+.k-pair { background: #fff; border-radius: 32px; padding: 48px 64px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.3); }
+.k-pair-icon { width: 76px; height: 76px; border-radius: 50%; background: #EAF1FC; color: #1E63D6; display: flex; align-items: center; justify-content: center; }
+.k-pair-icon .ms { font-size: 40px; }
+.k-pair > b { font-size: 34px; font-weight: 800; color: #0B1B33; }
+.k-pair-code { padding: 20px 40px; border-radius: 24px; background: #EAF1FC; color: #0B1B33; font-size: 96px; font-weight: 800; letter-spacing: 10px; line-height: 1; white-space: nowrap; }
+.k-pair-sub { font-size: 22px; color: #4A5A72; }
+.k-pair-sub strong { color: #0B1B33; }
+.k-pair-host { display: flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: #F2F5F9; color: #4A5A72; font-size: 18px; font-weight: 600; }
+.k-identify { flex-direction: column; gap: 26px; background: rgba(11,27,51,.95); color: #fff; text-align: center; padding: 48px; }
+.k-id-label { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; letter-spacing: 5px; color: #9EC0F5; }
+.k-id-name { font-size: 110px; font-weight: 800; letter-spacing: -3px; line-height: 1.05; }
+.k-id-ip { font-size: 40px; font-weight: 600; color: #C9D8EE; }
+.k-id-count { margin-top: 16px; padding: 12px 28px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 22px; font-weight: 600; }
+
+/* Only the ticket prints (58/80 mm thermal or A4 via the browser), as short as possible. */
+/* No page margins → Chrome prints no header/footer (title, date, URL, page no.).
+   A named page, so it only applies to the kiosk: App loads every page's CSS, and a plain
+   @page rule made Admin pages print without margins too. */
+@page kiosk { margin: 0; }
+@media print {
+  /* From the root (html), not on .kiosk: switching named page mid-document forces a page
+     break, which printed a blank first page with a header. */
+  html:has(.kiosk) { page: kiosk; }
+  html:has(.kiosk), body:has(.kiosk), .kiosk { background: #fff !important; min-height: 0 !important; height: auto !important; margin: 0 !important; }
+  .kiosk [data-noprint] { display: none !important; }
+  .kiosk * { animation: none !important; } /* never print a card mid-fade */
+  .k-main { padding: 0 !important; max-width: none; }
+  .k-ticket-screen { display: block; padding: 0; }
+  .k-paper-window { width: 100%; max-width: none; margin: 0; overflow: visible; }
+  [data-print-ticket] { transform: none !important; transition: none; padding: 0; }
+  /* Side margins: thermal printers can't print the paper's edges (80 mm paper ≈ 72 mm printable,
+     58 mm ≈ 48 mm); without them "Department" printed as "partment". */
+  .k-ticket { box-shadow: none !important; border-radius: 0; padding: 2mm 8mm 3mm; color: #000; }
+  /* Logo + hospital name on one line */
+  .k-ticket-brand { gap: 5px; max-width: 100%; }
+  .k-ticket-brand img { height: 14px; }
+  .k-ticket-brand span { font-size: 10.5px; white-space: nowrap; color: #000; }
+  .k-ticket-label { margin-top: 3mm; font-size: 8.5px; letter-spacing: 1.5px; color: #000; }
+  .k-ticket-no { margin-top: 0; font-size: 44px; letter-spacing: -1px; color: #000; }
+  .k-ticket-chips { margin-top: 1mm; gap: 4px; }
+  .k-chip { padding: 0 6px; font-size: 9.5px; background: none !important; border: 1px solid #000; color: #000 !important; }
+  .k-dash { margin: 2mm 0 1.5mm; border-top: 1px dashed #000; }
+  /* Label and value on one line each */
+  .k-ticket-grid { grid-template-columns: 1fr; gap: 0.5mm; }
+  .k-ticket-grid > div { flex-direction: row; justify-content: space-between; gap: 6px; }
+  .k-ticket-grid span { font-size: 9.5px; color: #000; }
+  .k-ticket-grid b { font-size: 10px; text-align: right; }
+  .k-ticket-foot { margin-top: 1.5mm; font-size: 8.5px; color: #000; }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "/staff",
+  "name": "MEDQ Staff Console",
+  "short_name": "MEDQ Staff",
+  "start_url": "/staff",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#1E63D6",
+  "icons": [
+    { "src": "/medq-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/medq-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
