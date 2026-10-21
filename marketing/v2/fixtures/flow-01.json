@@ -1,0 +1,141 @@
+{
+    "server_time": "2026-10-20T01:41:00.000000Z",
+    "departments": [
+        {
+            "id": 1,
+            "code": "INF",
+            "name": "Information",
+            "icon": "info",
+            "unit_label": "Counter",
+            "points": [
+                {
+                    "id": 1,
+                    "number": 1,
+                    "is_open": true
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "code": "OPD",
+            "name": "OPD",
+            "icon": "stethoscope",
+            "unit_label": "Window",
+            "points": [
+                {
+                    "id": 2,
+                    "number": 1,
+                    "is_open": true
+                },
+                {
+                    "id": 3,
+                    "number": 2,
+                    "is_open": true
+                },
+                {
+                    "id": 4,
+                    "number": 3,
+                    "is_open": false
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "code": "CSH",
+            "name": "Cashier",
+            "icon": "payments",
+            "unit_label": "Counter",
+            "points": [
+                {
+                    "id": 5,
+                    "number": 1,
+                    "is_open": true
+                },
+                {
+                    "id": 6,
+                    "number": 2,
+                    "is_open": true
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "code": "XRY",
+            "name": "X-ray",
+            "icon": "radiology",
+            "unit_label": "Window",
+            "points": [
+                {
+                    "id": 7,
+                    "number": 1,
+                    "is_open": true
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "code": "LAB",
+            "name": "Laboratory",
+            "icon": "biotech",
+            "unit_label": "Window",
+            "points": [
+                {
+                    "id": 8,
+                    "number": 1,
+                    "is_open": true
+                },
+                {
+                    "id": 9,
+                    "number": 2,
+                    "is_open": true
+                }
+            ]
+        }
+    ],
+    "tickets": [
+        {
+            "number": "R-054",
+            "priority": false,
+            "department": "INF",
+            "status": "serving",
+            "issued_at": "2026-10-20T01:35:00.000000Z",
+            "called_at": "2026-10-20T01:37:00.000000Z",
+            "point_id": 1,
+            "call_id": 875
+        },
+        {
+            "number": "R-055",
+            "priority": false,
+            "department": "CSH",
+            "status": "serving",
+            "issued_at": "2026-10-20T01:38:00.000000Z",
+            "called_at": "2026-10-20T01:38:00.000000Z",
+            "point_id": 5,
+            "call_id": 876
+        },
+        {
+            "number": "R-056",
+            "priority": false,
+            "department": "XRY",
+            "status": "serving",
+            "issued_at": "2026-10-20T01:39:00.000000Z",
+            "called_at": "2026-10-20T01:39:00.000000Z",
+            "point_id": 7,
+            "call_id": 877
+        },
+        {
+            "number": "P-026",
+            "priority": true,
+            "department": "OPD",
+            "status": "serving",
+            "issued_at": "2026-10-20T01:40:00.000000Z",
+            "called_at": "2026-10-20T01:40:00.000000Z",
+            "point_id": 2,
+            "call_id": 878
+        }
+    ],
+    "stats": {
+        "issued": 82,
+        "done": 78
+    }
+}

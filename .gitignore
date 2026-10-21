@@ -23,3 +23,11 @@ tools/wol-relay/wol_relay.log
 *:Zone.Identifier
 Thumbs.db
 .DS_Store
+marketing/**/*.mp4
+marketing/**/*.wav
+marketing/**/*.mp3
+marketing/v2/source/pylib/
+marketing/v2/source/chrome-*/
+marketing/v2/frames/
+marketing/v2/source/video.html
+__pycache__/

@@ -1,0 +1,14 @@
+{
+    "id": 891,
+    "number": "P-029",
+    "lane": "priority",
+    "patient_type": "senior",
+    "issued_at": "2026-10-20T09:56:00+08:00",
+    "ahead": 1,
+    "department": {
+        "id": 5,
+        "code": "LAB",
+        "name": "Laboratory",
+        "location": "2nd Floor"
+    }
+}

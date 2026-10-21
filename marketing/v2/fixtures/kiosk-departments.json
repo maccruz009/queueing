@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "code": "INF",
+        "name": "Information",
+        "icon": "info",
+        "location": "Main Lobby",
+        "waiting": 0
+    },
+    {
+        "id": 2,
+        "code": "OPD",
+        "name": "OPD",
+        "icon": "stethoscope",
+        "location": "Ground Floor",
+        "waiting": 0
+    },
+    {
+        "id": 3,
+        "code": "CSH",
+        "name": "Cashier",
+        "icon": "payments",
+        "location": "Ground Floor",
+        "waiting": 0
+    },
+    {
+        "id": 4,
+        "code": "XRY",
+        "name": "X-ray",
+        "icon": "radiology",
+        "location": "2nd Floor",
+        "waiting": 0
+    },
+    {
+        "id": 5,
+        "code": "LAB",
+        "name": "Laboratory",
+        "icon": "biotech",
+        "location": "2nd Floor",
+        "waiting": 1
+    }
+]

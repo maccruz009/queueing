@@ -1,0 +1,23 @@
+{
+    "display": {
+        "id": 2,
+        "name": "Laboratory TV",
+        "ip": "192.168.1.232",
+        "kind": "display"
+    },
+    "settings_version": 1,
+    "settings": {
+        "departments": [
+            "LAB"
+        ],
+        "show_ads": true,
+        "ad_volume": 80,
+        "ad_sound": true,
+        "voice_rate": 0.9,
+        "repeat": true,
+        "sync": false,
+        "ads": []
+    },
+    "commands": [],
+    "server_time": 1792500816945
+}

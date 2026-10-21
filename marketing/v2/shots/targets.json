@@ -1,0 +1,74 @@
+{
+ "kiosk/01-welcome": {
+  "Get a queue number": [
+   1020,
+   576,
+   484,
+   72
+  ]
+ },
+ "kiosk/02-type": {
+  "Senior Citizen": [
+   783,
+   343,
+   355,
+   252
+  ]
+ },
+ "kiosk/03-department": {
+  "Laboratory": [
+   412,
+   575,
+   262,
+   201
+  ]
+ },
+ "staff/01-ready": {
+  "Call next": [
+   356,
+   398,
+   556,
+   88
+  ]
+ },
+ "staff/02-serving": {
+  "Transfer": [
+   735,
+   411,
+   177,
+   64
+  ]
+ },
+ "staff/03-transfer": {
+  "Cashier": [
+   768,
+   550,
+   384,
+   68
+  ]
+ },
+ "staff/03-transfer-picked": {
+  "Transfer": [
+   966,
+   716,
+   186,
+   50
+  ]
+ },
+ "staff/04-transferred": {
+  "Done (": [
+   1384,
+   246,
+   187,
+   40
+  ]
+ },
+ "reports/01": {
+  "Export": [
+   1756,
+   129,
+   103,
+   40
+  ]
+ }
+}

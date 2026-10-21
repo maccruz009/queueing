@@ -1,0 +1,17 @@
+{
+    "display": {
+        "id": 5,
+        "name": "Lobby Kiosk",
+        "ip": "192.168.1.235",
+        "kind": "kiosk"
+    },
+    "settings_version": 1,
+    "settings": {
+        "departments": "ALL",
+        "print": true,
+        "return_sec": 15,
+        "show_ahead": true
+    },
+    "commands": [],
+    "server_time": 1792500816947
+}

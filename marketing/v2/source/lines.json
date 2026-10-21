@@ -1,0 +1,10 @@
+[
+ {"id": "intro", "text": "Every patient who walks into MMG Hospital wants to know one thing: when is it my turn? Since October seventeenth, MEDQ answers that."},
+ {"id": "kiosk", "text": "It starts at the kiosk. A few taps: patient type, department, and a numbered ticket prints in seconds. Seniors and PWDs go straight to the priority lane."},
+ {"id": "board", "text": "When it's their turn, the TV flashes their number, a chime sounds, and a clear voice calls them to the right window. Between calls, the screens carry the hospital's own announcements."},
+ {"id": "staff", "text": "Behind the counter, staff call the next patient with one tap, in a fair order. A small pop-out stays on top of their other work, and a gentle chime says someone new is waiting. Transfers keep the same number, and a wrong Done is fixed in two clicks."},
+ {"id": "insight", "text": "For management, every queue is live on one dashboard. Patient Flow shows the whole hospital moving in real time, and Reports measure waiting and service times by department and by staff, ready to export."},
+ {"id": "handsoff", "text": "And it runs itself. TVs and kiosks wake before the doors open and shut down at night, every device is monitored remotely, and at midnight every queue starts fresh."},
+ {"id": "results", "text": "On its very first day, MEDQ guided ninety-eight patients through two hundred fifteen queue visits, across five departments."},
+ {"id": "outro", "text": "Get your number. Watch the screen. We'll call you. MEDQ, live at MMG Hospital."}
+]

@@ -1,0 +1,160 @@
+[
+    {
+        "id": 1,
+        "code": "INF",
+        "name": "Information",
+        "icon": "info",
+        "location": "Main Lobby",
+        "unit_label": "Counter",
+        "call_to": "window",
+        "station_label": "Counter",
+        "call_place": null,
+        "is_active": true,
+        "waiting": 0,
+        "priority": 0,
+        "served": 8,
+        "points_open": 1,
+        "points_total": 1,
+        "service_points": [
+            {
+                "id": 1,
+                "number": 1,
+                "user_id": 10,
+                "is_open": true,
+                "serving": null
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "code": "OPD",
+        "name": "OPD",
+        "icon": "stethoscope",
+        "location": "Ground Floor",
+        "unit_label": "Window",
+        "call_to": "window",
+        "station_label": "Window",
+        "call_place": null,
+        "is_active": true,
+        "waiting": 0,
+        "priority": 0,
+        "served": 32,
+        "points_open": 2,
+        "points_total": 3,
+        "service_points": [
+            {
+                "id": 2,
+                "number": 1,
+                "user_id": 3,
+                "is_open": true,
+                "serving": null
+            },
+            {
+                "id": 3,
+                "number": 2,
+                "user_id": 4,
+                "is_open": true,
+                "serving": null
+            },
+            {
+                "id": 4,
+                "number": 3,
+                "user_id": null,
+                "is_open": false,
+                "serving": null
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "code": "CSH",
+        "name": "Cashier",
+        "icon": "payments",
+        "location": "Ground Floor",
+        "unit_label": "Counter",
+        "call_to": "window",
+        "station_label": "Counter",
+        "call_place": null,
+        "is_active": true,
+        "waiting": 1,
+        "priority": 1,
+        "served": 24,
+        "points_open": 2,
+        "points_total": 2,
+        "service_points": [
+            {
+                "id": 5,
+                "number": 1,
+                "user_id": 5,
+                "is_open": true,
+                "serving": null
+            },
+            {
+                "id": 6,
+                "number": 2,
+                "user_id": 6,
+                "is_open": true,
+                "serving": null
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "code": "XRY",
+        "name": "X-ray",
+        "icon": "radiology",
+        "location": "2nd Floor",
+        "unit_label": "Window",
+        "call_to": "window",
+        "station_label": "Window",
+        "call_place": null,
+        "is_active": true,
+        "waiting": 0,
+        "priority": 0,
+        "served": 9,
+        "points_open": 1,
+        "points_total": 1,
+        "service_points": [
+            {
+                "id": 7,
+                "number": 1,
+                "user_id": 7,
+                "is_open": true,
+                "serving": null
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "code": "LAB",
+        "name": "Laboratory",
+        "icon": "biotech",
+        "location": "2nd Floor",
+        "unit_label": "Window",
+        "call_to": "window",
+        "station_label": "Window",
+        "call_place": null,
+        "is_active": true,
+        "waiting": 1,
+        "priority": 0,
+        "served": 15,
+        "points_open": 2,
+        "points_total": 2,
+        "service_points": [
+            {
+                "id": 8,
+                "number": 1,
+                "user_id": 8,
+                "is_open": true,
+                "serving": null
+            },
+            {
+                "id": 9,
+                "number": 2,
+                "user_id": 9,
+                "is_open": true,
+                "serving": null
+            }
+        ]
+    }
+]

@@ -1,0 +1,1178 @@
+[
+ {
+  "id": "intro",
+  "file": "line-intro.mp3",
+  "duration": 8.864,
+  "words": [
+   {
+    "text": "Every",
+    "start": 0.095,
+    "end": 0.3
+   },
+   {
+    "text": "patient",
+    "start": 0.391,
+    "end": 0.709
+   },
+   {
+    "text": "who",
+    "start": 0.72,
+    "end": 0.845
+   },
+   {
+    "text": "walks",
+    "start": 0.902,
+    "end": 1.209
+   },
+   {
+    "text": "into",
+    "start": 1.277,
+    "end": 1.459
+   },
+   {
+    "text": "MMG",
+    "start": 1.55,
+    "end": 1.982
+   },
+   {
+    "text": "Hospital",
+    "start": 2.005,
+    "end": 2.516
+   },
+   {
+    "text": "wants",
+    "start": 2.539,
+    "end": 2.823
+   },
+   {
+    "text": "to",
+    "start": 2.823,
+    "end": 2.925
+   },
+   {
+    "text": "know",
+    "start": 2.97,
+    "end": 3.095
+   },
+   {
+    "text": "one",
+    "start": 3.152,
+    "end": 3.334
+   },
+   {
+    "text": "thing",
+    "start": 3.368,
+    "end": 3.618
+   },
+   {
+    "text": "when",
+    "start": 3.959,
+    "end": 4.095
+   },
+   {
+    "text": "is",
+    "start": 4.107,
+    "end": 4.243
+   },
+   {
+    "text": "it",
+    "start": 4.255,
+    "end": 4.357
+   },
+   {
+    "text": "my",
+    "start": 4.402,
+    "end": 4.493
+   },
+   {
+    "text": "turn",
+    "start": 4.584,
+    "end": 4.823
+   },
+   {
+    "text": "Since",
+    "start": 5.659,
+    "end": 6.0
+   },
+   {
+    "text": "October",
+    "start": 6.034,
+    "end": 6.432
+   },
+   {
+    "text": "seventeenth",
+    "start": 6.466,
+    "end": 7.159
+   },
+   {
+    "text": "MEDQ",
+    "start": 7.33,
+    "end": 7.841
+   },
+   {
+    "text": "answers",
+    "start": 7.92,
+    "end": 8.341
+   },
+   {
+    "text": "that",
+    "start": 8.386,
+    "end": 8.614
+   }
+  ]
+ },
+ {
+  "id": "kiosk",
+  "file": "line-kiosk.mp3",
+  "duration": 11.114,
+  "words": [
+   {
+    "text": "It",
+    "start": 0.095,
+    "end": 0.22
+   },
+   {
+    "text": "starts",
+    "start": 0.3,
+    "end": 0.675
+   },
+   {
+    "text": "at",
+    "start": 0.709,
+    "end": 0.8
+   },
+   {
+    "text": "the",
+    "start": 0.834,
+    "end": 0.891
+   },
+   {
+    "text": "kiosk",
+    "start": 0.97,
+    "end": 1.448
+   },
+   {
+    "text": "A",
+    "start": 2.318,
+    "end": 2.386
+   },
+   {
+    "text": "few",
+    "start": 2.398,
+    "end": 2.602
+   },
+   {
+    "text": "taps",
+    "start": 2.705,
+    "end": 3.057
+   },
+   {
+    "text": "patient",
+    "start": 3.273,
+    "end": 3.568
+   },
+   {
+    "text": "type",
+    "start": 3.625,
+    "end": 3.92
+   },
+   {
+    "text": "department",
+    "start": 4.068,
+    "end": 4.67
+   },
+   {
+    "text": "and",
+    "start": 4.966,
+    "end": 5.057
+   },
+   {
+    "text": "a",
+    "start": 5.068,
+    "end": 5.114
+   },
+   {
+    "text": "numbered",
+    "start": 5.148,
+    "end": 5.455
+   },
+   {
+    "text": "ticket",
+    "start": 5.523,
+    "end": 5.784
+   },
+   {
+    "text": "prints",
+    "start": 5.875,
+    "end": 6.114
+   },
+   {
+    "text": "in",
+    "start": 6.17,
+    "end": 6.25
+   },
+   {
+    "text": "seconds",
+    "start": 6.284,
+    "end": 6.841
+   },
+   {
+    "text": "Seniors",
+    "start": 7.705,
+    "end": 8.273
+   },
+   {
+    "text": "and",
+    "start": 8.33,
+    "end": 8.432
+   },
+   {
+    "text": "PWDs",
+    "start": 8.5,
+    "end": 9.318
+   },
+   {
+    "text": "go",
+    "start": 9.386,
+    "end": 9.477
+   },
+   {
+    "text": "straight",
+    "start": 9.534,
+    "end": 9.841
+   },
+   {
+    "text": "to",
+    "start": 9.852,
+    "end": 9.932
+   },
+   {
+    "text": "the",
+    "start": 9.966,
+    "end": 10.045
+   },
+   {
+    "text": "priority",
+    "start": 10.114,
+    "end": 10.591
+   },
+   {
+    "text": "lane",
+    "start": 10.636,
+    "end": 10.864
+   }
+  ]
+ },
+ {
+  "id": "board",
+  "file": "line-board.mp3",
+  "duration": 11.023,
+  "words": [
+   {
+    "text": "When",
+    "start": 0.095,
+    "end": 0.255
+   },
+   {
+    "text": "it's",
+    "start": 0.277,
+    "end": 0.47
+   },
+   {
+    "text": "their",
+    "start": 0.527,
+    "end": 0.675
+   },
+   {
+    "text": "turn",
+    "start": 0.755,
+    "end": 1.027
+   },
+   {
+    "text": "the",
+    "start": 1.266,
+    "end": 1.345
+   },
+   {
+    "text": "TV",
+    "start": 1.414,
+    "end": 1.698
+   },
+   {
+    "text": "flashes",
+    "start": 1.743,
+    "end": 2.175
+   },
+   {
+    "text": "their",
+    "start": 2.232,
+    "end": 2.334
+   },
+   {
+    "text": "number",
+    "start": 2.368,
+    "end": 2.698
+   },
+   {
+    "text": "a",
+    "start": 2.982,
+    "end": 3.027
+   },
+   {
+    "text": "chime",
+    "start": 3.073,
+    "end": 3.323
+   },
+   {
+    "text": "sounds",
+    "start": 3.345,
+    "end": 3.834
+   },
+   {
+    "text": "and",
+    "start": 4.141,
+    "end": 4.243
+   },
+   {
+    "text": "a",
+    "start": 4.255,
+    "end": 4.3
+   },
+   {
+    "text": "clear",
+    "start": 4.391,
+    "end": 4.618
+   },
+   {
+    "text": "voice",
+    "start": 4.641,
+    "end": 4.948
+   },
+   {
+    "text": "calls",
+    "start": 5.016,
+    "end": 5.255
+   },
+   {
+    "text": "them",
+    "start": 5.289,
+    "end": 5.47
+   },
+   {
+    "text": "to",
+    "start": 5.539,
+    "end": 5.573
+   },
+   {
+    "text": "the",
+    "start": 5.607,
+    "end": 5.698
+   },
+   {
+    "text": "right",
+    "start": 5.743,
+    "end": 5.97
+   },
+   {
+    "text": "window",
+    "start": 6.005,
+    "end": 6.323
+   },
+   {
+    "text": "Between",
+    "start": 7.159,
+    "end": 7.534
+   },
+   {
+    "text": "calls",
+    "start": 7.602,
+    "end": 8.045
+   },
+   {
+    "text": "the",
+    "start": 8.25,
+    "end": 8.318
+   },
+   {
+    "text": "screens",
+    "start": 8.318,
+    "end": 8.761
+   },
+   {
+    "text": "carry",
+    "start": 8.795,
+    "end": 9.011
+   },
+   {
+    "text": "the",
+    "start": 9.068,
+    "end": 9.136
+   },
+   {
+    "text": "hospital's",
+    "start": 9.159,
+    "end": 9.727
+   },
+   {
+    "text": "own",
+    "start": 9.784,
+    "end": 9.943
+   },
+   {
+    "text": "announcements",
+    "start": 9.977,
+    "end": 10.773
+   }
+  ]
+ },
+ {
+  "id": "staff",
+  "file": "line-staff.mp3",
+  "duration": 15.068,
+  "words": [
+   {
+    "text": "Behind",
+    "start": 0.095,
+    "end": 0.436
+   },
+   {
+    "text": "the",
+    "start": 0.482,
+    "end": 0.527
+   },
+   {
+    "text": "counter",
+    "start": 0.618,
+    "end": 1.061
+   },
+   {
+    "text": "staff",
+    "start": 1.186,
+    "end": 1.595
+   },
+   {
+    "text": "call",
+    "start": 1.63,
+    "end": 1.834
+   },
+   {
+    "text": "the",
+    "start": 1.868,
+    "end": 1.948
+   },
+   {
+    "text": "next",
+    "start": 1.993,
+    "end": 2.22
+   },
+   {
+    "text": "patient",
+    "start": 2.277,
+    "end": 2.607
+   },
+   {
+    "text": "with",
+    "start": 2.63,
+    "end": 2.755
+   },
+   {
+    "text": "one",
+    "start": 2.811,
+    "end": 3.016
+   },
+   {
+    "text": "tap",
+    "start": 3.095,
+    "end": 3.368
+   },
+   {
+    "text": "in",
+    "start": 3.493,
+    "end": 3.595
+   },
+   {
+    "text": "a",
+    "start": 3.595,
+    "end": 3.641
+   },
+   {
+    "text": "fair",
+    "start": 3.652,
+    "end": 3.936
+   },
+   {
+    "text": "order",
+    "start": 4.016,
+    "end": 4.334
+   },
+   {
+    "text": "A",
+    "start": 5.182,
+    "end": 5.25
+   },
+   {
+    "text": "small",
+    "start": 5.284,
+    "end": 5.591
+   },
+   {
+    "text": "pop-out",
+    "start": 5.648,
+    "end": 6.023
+   },
+   {
+    "text": "stays",
+    "start": 6.045,
+    "end": 6.375
+   },
+   {
+    "text": "on",
+    "start": 6.42,
+    "end": 6.511
+   },
+   {
+    "text": "top",
+    "start": 6.591,
+    "end": 6.807
+   },
+   {
+    "text": "of",
+    "start": 6.83,
+    "end": 6.943
+   },
+   {
+    "text": "their",
+    "start": 7.0,
+    "end": 7.114
+   },
+   {
+    "text": "other",
+    "start": 7.193,
+    "end": 7.432
+   },
+   {
+    "text": "work",
+    "start": 7.455,
+    "end": 7.716
+   },
+   {
+    "text": "and",
+    "start": 8.034,
+    "end": 8.125
+   },
+   {
+    "text": "a",
+    "start": 8.136,
+    "end": 8.182
+   },
+   {
+    "text": "gentle",
+    "start": 8.227,
+    "end": 8.523
+   },
+   {
+    "text": "chime",
+    "start": 8.58,
+    "end": 8.818
+   },
+   {
+    "text": "says",
+    "start": 8.841,
+    "end": 9.057
+   },
+   {
+    "text": "someone",
+    "start": 9.057,
+    "end": 9.455
+   },
+   {
+    "text": "new",
+    "start": 9.466,
+    "end": 9.636
+   },
+   {
+    "text": "is",
+    "start": 9.716,
+    "end": 9.875
+   },
+   {
+    "text": "waiting",
+    "start": 9.909,
+    "end": 10.25
+   },
+   {
+    "text": "Transfers",
+    "start": 11.091,
+    "end": 11.67
+   },
+   {
+    "text": "keep",
+    "start": 11.716,
+    "end": 11.886
+   },
+   {
+    "text": "the",
+    "start": 11.92,
+    "end": 12.0
+   },
+   {
+    "text": "same",
+    "start": 12.011,
+    "end": 12.261
+   },
+   {
+    "text": "number",
+    "start": 12.284,
+    "end": 12.636
+   },
+   {
+    "text": "and",
+    "start": 12.852,
+    "end": 12.955
+   },
+   {
+    "text": "a",
+    "start": 12.955,
+    "end": 13.0
+   },
+   {
+    "text": "wrong",
+    "start": 13.068,
+    "end": 13.261
+   },
+   {
+    "text": "Done",
+    "start": 13.307,
+    "end": 13.489
+   },
+   {
+    "text": "is",
+    "start": 13.523,
+    "end": 13.682
+   },
+   {
+    "text": "fixed",
+    "start": 13.716,
+    "end": 14.011
+   },
+   {
+    "text": "in",
+    "start": 14.08,
+    "end": 14.159
+   },
+   {
+    "text": "two",
+    "start": 14.227,
+    "end": 14.307
+   },
+   {
+    "text": "clicks",
+    "start": 14.42,
+    "end": 14.818
+   }
+  ]
+ },
+ {
+  "id": "insight",
+  "file": "line-insight.mp3",
+  "duration": 12.295,
+  "words": [
+   {
+    "text": "For",
+    "start": 0.095,
+    "end": 0.255
+   },
+   {
+    "text": "management",
+    "start": 0.311,
+    "end": 0.97
+   },
+   {
+    "text": "every",
+    "start": 1.198,
+    "end": 1.38
+   },
+   {
+    "text": "queue",
+    "start": 1.459,
+    "end": 1.607
+   },
+   {
+    "text": "is",
+    "start": 1.686,
+    "end": 1.823
+   },
+   {
+    "text": "live",
+    "start": 1.868,
+    "end": 2.095
+   },
+   {
+    "text": "on",
+    "start": 2.152,
+    "end": 2.255
+   },
+   {
+    "text": "one",
+    "start": 2.289,
+    "end": 2.505
+   },
+   {
+    "text": "dashboard",
+    "start": 2.573,
+    "end": 3.13
+   },
+   {
+    "text": "Patient",
+    "start": 3.966,
+    "end": 4.318
+   },
+   {
+    "text": "Flow",
+    "start": 4.33,
+    "end": 4.557
+   },
+   {
+    "text": "shows",
+    "start": 4.614,
+    "end": 4.909
+   },
+   {
+    "text": "the",
+    "start": 4.943,
+    "end": 5.034
+   },
+   {
+    "text": "whole",
+    "start": 5.068,
+    "end": 5.352
+   },
+   {
+    "text": "hospital",
+    "start": 5.364,
+    "end": 5.886
+   },
+   {
+    "text": "moving",
+    "start": 5.92,
+    "end": 6.239
+   },
+   {
+    "text": "in",
+    "start": 6.284,
+    "end": 6.375
+   },
+   {
+    "text": "real",
+    "start": 6.432,
+    "end": 6.625
+   },
+   {
+    "text": "time",
+    "start": 6.693,
+    "end": 6.955
+   },
+   {
+    "text": "and",
+    "start": 7.25,
+    "end": 7.341
+   },
+   {
+    "text": "Reports",
+    "start": 7.364,
+    "end": 7.784
+   },
+   {
+    "text": "measure",
+    "start": 7.818,
+    "end": 8.114
+   },
+   {
+    "text": "waiting",
+    "start": 8.17,
+    "end": 8.523
+   },
+   {
+    "text": "and",
+    "start": 8.568,
+    "end": 8.67
+   },
+   {
+    "text": "service",
+    "start": 8.716,
+    "end": 9.091
+   },
+   {
+    "text": "times",
+    "start": 9.114,
+    "end": 9.42
+   },
+   {
+    "text": "by",
+    "start": 9.466,
+    "end": 9.545
+   },
+   {
+    "text": "department",
+    "start": 9.591,
+    "end": 10.091
+   },
+   {
+    "text": "and",
+    "start": 10.136,
+    "end": 10.239
+   },
+   {
+    "text": "by",
+    "start": 10.261,
+    "end": 10.375
+   },
+   {
+    "text": "staff",
+    "start": 10.432,
+    "end": 10.875
+   },
+   {
+    "text": "ready",
+    "start": 11.205,
+    "end": 11.398
+   },
+   {
+    "text": "to",
+    "start": 11.466,
+    "end": 11.523
+   },
+   {
+    "text": "export",
+    "start": 11.557,
+    "end": 12.045
+   }
+  ]
+ },
+ {
+  "id": "handsoff",
+  "file": "line-handsoff.mp3",
+  "duration": 10.477,
+  "words": [
+   {
+    "text": "And",
+    "start": 0.095,
+    "end": 0.266
+   },
+   {
+    "text": "it",
+    "start": 0.277,
+    "end": 0.402
+   },
+   {
+    "text": "runs",
+    "start": 0.448,
+    "end": 0.72
+   },
+   {
+    "text": "itself",
+    "start": 0.766,
+    "end": 1.3
+   },
+   {
+    "text": "TVs",
+    "start": 2.08,
+    "end": 2.591
+   },
+   {
+    "text": "and",
+    "start": 2.625,
+    "end": 2.727
+   },
+   {
+    "text": "kiosks",
+    "start": 2.807,
+    "end": 3.307
+   },
+   {
+    "text": "wake",
+    "start": 3.341,
+    "end": 3.534
+   },
+   {
+    "text": "before",
+    "start": 3.58,
+    "end": 3.852
+   },
+   {
+    "text": "the",
+    "start": 3.886,
+    "end": 3.955
+   },
+   {
+    "text": "doors",
+    "start": 3.989,
+    "end": 4.284
+   },
+   {
+    "text": "open",
+    "start": 4.352,
+    "end": 4.648
+   },
+   {
+    "text": "and",
+    "start": 4.705,
+    "end": 4.795
+   },
+   {
+    "text": "shut",
+    "start": 4.83,
+    "end": 5.045
+   },
+   {
+    "text": "down",
+    "start": 5.114,
+    "end": 5.33
+   },
+   {
+    "text": "at",
+    "start": 5.352,
+    "end": 5.466
+   },
+   {
+    "text": "night",
+    "start": 5.534,
+    "end": 5.773
+   },
+   {
+    "text": "every",
+    "start": 6.148,
+    "end": 6.33
+   },
+   {
+    "text": "device",
+    "start": 6.375,
+    "end": 6.75
+   },
+   {
+    "text": "is",
+    "start": 6.818,
+    "end": 6.92
+   },
+   {
+    "text": "monitored",
+    "start": 6.966,
+    "end": 7.386
+   },
+   {
+    "text": "remotely",
+    "start": 7.42,
+    "end": 7.875
+   },
+   {
+    "text": "and",
+    "start": 8.239,
+    "end": 8.318
+   },
+   {
+    "text": "at",
+    "start": 8.352,
+    "end": 8.466
+   },
+   {
+    "text": "midnight",
+    "start": 8.523,
+    "end": 8.92
+   },
+   {
+    "text": "every",
+    "start": 8.966,
+    "end": 9.17
+   },
+   {
+    "text": "queue",
+    "start": 9.25,
+    "end": 9.341
+   },
+   {
+    "text": "starts",
+    "start": 9.398,
+    "end": 9.784
+   },
+   {
+    "text": "fresh",
+    "start": 9.818,
+    "end": 10.227
+   }
+  ]
+ },
+ {
+  "id": "results",
+  "file": "line-results.mp3",
+  "duration": 7.527,
+  "words": [
+   {
+    "text": "On",
+    "start": 0.095,
+    "end": 0.266
+   },
+   {
+    "text": "its",
+    "start": 0.277,
+    "end": 0.482
+   },
+   {
+    "text": "very",
+    "start": 0.516,
+    "end": 0.755
+   },
+   {
+    "text": "first",
+    "start": 0.777,
+    "end": 1.073
+   },
+   {
+    "text": "day",
+    "start": 1.13,
+    "end": 1.277
+   },
+   {
+    "text": "MEDQ",
+    "start": 1.8,
+    "end": 2.311
+   },
+   {
+    "text": "guided",
+    "start": 2.402,
+    "end": 2.709
+   },
+   {
+    "text": "ninety-eight",
+    "start": 2.755,
+    "end": 3.243
+   },
+   {
+    "text": "patients",
+    "start": 3.311,
+    "end": 3.709
+   },
+   {
+    "text": "through",
+    "start": 3.743,
+    "end": 3.914
+   },
+   {
+    "text": "two",
+    "start": 4.005,
+    "end": 4.141
+   },
+   {
+    "text": "hundred",
+    "start": 4.198,
+    "end": 4.539
+   },
+   {
+    "text": "fifteen",
+    "start": 4.55,
+    "end": 4.948
+   },
+   {
+    "text": "queue",
+    "start": 5.027,
+    "end": 5.118
+   },
+   {
+    "text": "visits",
+    "start": 5.152,
+    "end": 5.652
+   },
+   {
+    "text": "across",
+    "start": 5.948,
+    "end": 6.3
+   },
+   {
+    "text": "five",
+    "start": 6.334,
+    "end": 6.55
+   },
+   {
+    "text": "departments",
+    "start": 6.573,
+    "end": 7.277
+   }
+  ]
+ },
+ {
+  "id": "outro",
+  "file": "line-outro.mp3",
+  "duration": 7.5,
+  "words": [
+   {
+    "text": "Get",
+    "start": 0.095,
+    "end": 0.289
+   },
+   {
+    "text": "your",
+    "start": 0.345,
+    "end": 0.414
+   },
+   {
+    "text": "number",
+    "start": 0.459,
+    "end": 0.789
+   },
+   {
+    "text": "Watch",
+    "start": 1.659,
+    "end": 1.909
+   },
+   {
+    "text": "the",
+    "start": 1.966,
+    "end": 2.057
+   },
+   {
+    "text": "screen",
+    "start": 2.057,
+    "end": 2.432
+   },
+   {
+    "text": "We'll",
+    "start": 3.318,
+    "end": 3.5
+   },
+   {
+    "text": "call",
+    "start": 3.568,
+    "end": 3.773
+   },
+   {
+    "text": "you",
+    "start": 3.818,
+    "end": 3.955
+   },
+   {
+    "text": "MEDQ",
+    "start": 4.818,
+    "end": 5.557
+   },
+   {
+    "text": "live",
+    "start": 5.83,
+    "end": 6.011
+   },
+   {
+    "text": "at",
+    "start": 6.045,
+    "end": 6.17
+   },
+   {
+    "text": "MMG",
+    "start": 6.216,
+    "end": 6.648
+   },
+   {
+    "text": "Hospital",
+    "start": 6.67,
+    "end": 7.25
+   }
+  ]
+ }
+]

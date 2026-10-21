@@ -1,0 +1,230 @@
+{
+    "from": "2026-10-14",
+    "to": "2026-10-20",
+    "totals": {
+        "issued": 891,
+        "served": 884,
+        "no_shows": 0,
+        "not_called": 5,
+        "max_wait_sec": 4020,
+        "transferred": 1,
+        "avg_wait_sec": 580,
+        "avg_service_sec": 451
+    },
+    "previous": {
+        "from": "2026-10-07",
+        "to": "2026-10-13",
+        "until": "09:56",
+        "totals": {
+            "issued": 0,
+            "served": 0,
+            "no_shows": 0,
+            "not_called": 0,
+            "max_wait_sec": 0,
+            "transferred": 0,
+            "avg_wait_sec": null,
+            "avg_service_sec": null
+        }
+    },
+    "by_day": [
+        {
+            "date": "2026-10-14",
+            "issued": 117,
+            "served": 116,
+            "no_shows": 0
+        },
+        {
+            "date": "2026-10-15",
+            "issued": 134,
+            "served": 134,
+            "no_shows": 0
+        },
+        {
+            "date": "2026-10-16",
+            "issued": 129,
+            "served": 128,
+            "no_shows": 0
+        },
+        {
+            "date": "2026-10-17",
+            "issued": 151,
+            "served": 151,
+            "no_shows": 0
+        },
+        {
+            "date": "2026-10-18",
+            "issued": 112,
+            "served": 112,
+            "no_shows": 0
+        },
+        {
+            "date": "2026-10-19",
+            "issued": 158,
+            "served": 155,
+            "no_shows": 0
+        },
+        {
+            "date": "2026-10-20",
+            "issued": 90,
+            "served": 88,
+            "no_shows": 0
+        }
+    ],
+    "by_hour": [
+        {
+            "hour": 7,
+            "issued": 192
+        },
+        {
+            "hour": 8,
+            "issued": 382
+        },
+        {
+            "hour": 9,
+            "issued": 140
+        },
+        {
+            "hour": 10,
+            "issued": 121
+        },
+        {
+            "hour": 11,
+            "issued": 56
+        }
+    ],
+    "by_department": [
+        {
+            "id": 1,
+            "code": "INF",
+            "name": "Information",
+            "icon": "info",
+            "issued": 110,
+            "served": 108,
+            "no_shows": 0,
+            "not_called": 2,
+            "max_wait_sec": 2220,
+            "transferred_in": 0,
+            "transferred_out": 0,
+            "avg_wait_sec": 398,
+            "avg_service_sec": 453
+        },
+        {
+            "id": 2,
+            "code": "OPD",
+            "name": "OPD",
+            "icon": "stethoscope",
+            "issued": 303,
+            "served": 302,
+            "no_shows": 0,
+            "not_called": 1,
+            "max_wait_sec": 4020,
+            "transferred_in": 0,
+            "transferred_out": 0,
+            "avg_wait_sec": 893,
+            "avg_service_sec": 460
+        },
+        {
+            "id": 3,
+            "code": "CSH",
+            "name": "Cashier",
+            "icon": "payments",
+            "issued": 248,
+            "served": 248,
+            "no_shows": 0,
+            "not_called": 0,
+            "max_wait_sec": 1620,
+            "transferred_in": 1,
+            "transferred_out": 0,
+            "avg_wait_sec": 302,
+            "avg_service_sec": 450
+        },
+        {
+            "id": 4,
+            "code": "XRY",
+            "name": "X-ray",
+            "icon": "radiology",
+            "issued": 77,
+            "served": 77,
+            "no_shows": 0,
+            "not_called": 0,
+            "max_wait_sec": 960,
+            "transferred_in": 0,
+            "transferred_out": 0,
+            "avg_wait_sec": 107,
+            "avg_service_sec": 449
+        },
+        {
+            "id": 5,
+            "code": "LAB",
+            "name": "Laboratory",
+            "icon": "biotech",
+            "issued": 153,
+            "served": 149,
+            "no_shows": 0,
+            "not_called": 2,
+            "max_wait_sec": 3420,
+            "transferred_in": 0,
+            "transferred_out": 1,
+            "avg_wait_sec": 784,
+            "avg_service_sec": 437
+        }
+    ],
+    "by_staff": [
+        {
+            "user_id": 3,
+            "name": "Jose Reyes",
+            "username": "jreyes",
+            "calls": 167,
+            "served": 167,
+            "avg_service_sec": 459
+        },
+        {
+            "user_id": 8,
+            "name": "Grace Tan",
+            "username": "gtan",
+            "calls": 150,
+            "served": 149,
+            "avg_service_sec": 437
+        },
+        {
+            "user_id": 5,
+            "name": "Mark Villanueva",
+            "username": "mvillanueva",
+            "calls": 141,
+            "served": 141,
+            "avg_service_sec": 462
+        },
+        {
+            "user_id": 4,
+            "name": "Ana Cruz",
+            "username": "acruz",
+            "calls": 135,
+            "served": 135,
+            "avg_service_sec": 461
+        },
+        {
+            "user_id": 10,
+            "name": "Joy Bautista",
+            "username": "jbautista",
+            "calls": 108,
+            "served": 108,
+            "avg_service_sec": 453
+        },
+        {
+            "user_id": 6,
+            "name": "Liza Mendoza",
+            "username": "lmendoza",
+            "calls": 107,
+            "served": 107,
+            "avg_service_sec": 435
+        },
+        {
+            "user_id": 7,
+            "name": "Paolo Garcia",
+            "username": "pgarcia",
+            "calls": 77,
+            "served": 77,
+            "avg_service_sec": 449
+        }
+    ]
+}

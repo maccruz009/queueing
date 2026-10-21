@@ -1,0 +1,210 @@
+{
+    "user": {
+        "id": 8,
+        "name": "Grace Tan",
+        "username": "gtan"
+    },
+    "assigned": true,
+    "point": {
+        "id": 8,
+        "number": 1,
+        "is_open": true
+    },
+    "department": {
+        "id": 5,
+        "code": "LAB",
+        "name": "Laboratory",
+        "icon": "biotech",
+        "unit_label": "Window"
+    },
+    "ratio": 2,
+    "current": null,
+    "up_next": [
+        {
+            "id": 886,
+            "number": "R-059",
+            "lane": "regular",
+            "patient_type": "regular",
+            "issued_at": "2026-10-20T09:45:00+08:00",
+            "transferred_from": null
+        }
+    ],
+    "skipped": [],
+    "done": [
+        {
+            "id": 887,
+            "number": "P-027",
+            "lane": "priority",
+            "patient_type": "senior",
+            "completed_at": "2026-10-20T09:56:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 885,
+            "number": "R-058",
+            "lane": "regular",
+            "patient_type": "regular",
+            "completed_at": "2026-10-20T09:47:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 863,
+            "number": "R-040",
+            "lane": "regular",
+            "patient_type": "regular",
+            "completed_at": "2026-10-20T09:13:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 859,
+            "number": "R-037",
+            "lane": "regular",
+            "patient_type": "regular",
+            "completed_at": "2026-10-20T09:09:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 857,
+            "number": "R-036",
+            "lane": "regular",
+            "patient_type": "regular",
+            "completed_at": "2026-10-20T09:01:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 852,
+            "number": "P-020",
+            "lane": "priority",
+            "patient_type": "pwd",
+            "completed_at": "2026-10-20T08:54:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 845,
+            "number": "P-016",
+            "lane": "priority",
+            "patient_type": "senior",
+            "completed_at": "2026-10-20T08:46:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 843,
+            "number": "P-015",
+            "lane": "priority",
+            "patient_type": "senior",
+            "completed_at": "2026-10-20T08:41:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 840,
+            "number": "P-013",
+            "lane": "priority",
+            "patient_type": "pwd",
+            "completed_at": "2026-10-20T08:31:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 833,
+            "number": "R-023",
+            "lane": "regular",
+            "patient_type": "regular",
+            "completed_at": "2026-10-20T08:20:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 829,
+            "number": "R-020",
+            "lane": "regular",
+            "patient_type": "regular",
+            "completed_at": "2026-10-20T08:13:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 817,
+            "number": "R-013",
+            "lane": "regular",
+            "patient_type": "regular",
+            "completed_at": "2026-10-20T07:57:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 816,
+            "number": "R-012",
+            "lane": "regular",
+            "patient_type": "regular",
+            "completed_at": "2026-10-20T07:52:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 812,
+            "number": "R-009",
+            "lane": "regular",
+            "patient_type": "regular",
+            "completed_at": "2026-10-20T07:42:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        },
+        {
+            "id": 806,
+            "number": "P-001",
+            "lane": "priority",
+            "patient_type": "senior",
+            "completed_at": "2026-10-20T07:37:00+08:00",
+            "point_number": 1,
+            "served_by": "Grace"
+        }
+    ],
+    "waiting": {
+        "regular": 1,
+        "priority": 0
+    },
+    "stats": {
+        "served": 15,
+        "avg_serve_seconds": 420,
+        "skipped": 0,
+        "transferred": 1
+    },
+    "transfer_departments": [
+        {
+            "id": 1,
+            "name": "Information",
+            "icon": "info",
+            "location": "Main Lobby",
+            "waiting": 0
+        },
+        {
+            "id": 2,
+            "name": "OPD",
+            "icon": "stethoscope",
+            "location": "Ground Floor",
+            "waiting": 0
+        },
+        {
+            "id": 3,
+            "name": "Cashier",
+            "icon": "payments",
+            "location": "Ground Floor",
+            "waiting": 1
+        },
+        {
+            "id": 4,
+            "name": "X-ray",
+            "icon": "radiology",
+            "location": "2nd Floor",
+            "waiting": 0
+        }
+    ]
+}

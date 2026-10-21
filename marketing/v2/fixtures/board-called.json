@@ -1,0 +1,377 @@
+{
+    "ratio": 2,
+    "departments": [
+        {
+            "code": "INF",
+            "name": "Information",
+            "icon": "info",
+            "unit_label": "Counter",
+            "place": null,
+            "points": [
+                {
+                    "number": 1,
+                    "label": "Counter 1",
+                    "is_open": true,
+                    "serving": null
+                }
+            ],
+            "next": []
+        },
+        {
+            "code": "OPD",
+            "name": "OPD",
+            "icon": "stethoscope",
+            "unit_label": "Window",
+            "place": null,
+            "points": [
+                {
+                    "number": 1,
+                    "label": "Window 1",
+                    "is_open": true,
+                    "serving": null
+                },
+                {
+                    "number": 2,
+                    "label": "Window 2",
+                    "is_open": true,
+                    "serving": null
+                },
+                {
+                    "number": 3,
+                    "label": "Window 3",
+                    "is_open": false,
+                    "serving": null
+                }
+            ],
+            "next": []
+        },
+        {
+            "code": "CSH",
+            "name": "Cashier",
+            "icon": "payments",
+            "unit_label": "Counter",
+            "place": null,
+            "points": [
+                {
+                    "number": 1,
+                    "label": "Counter 1",
+                    "is_open": true,
+                    "serving": null
+                },
+                {
+                    "number": 2,
+                    "label": "Counter 2",
+                    "is_open": true,
+                    "serving": null
+                }
+            ],
+            "next": []
+        },
+        {
+            "code": "XRY",
+            "name": "X-ray",
+            "icon": "radiology",
+            "unit_label": "Window",
+            "place": null,
+            "points": [
+                {
+                    "number": 1,
+                    "label": "Window 1",
+                    "is_open": true,
+                    "serving": null
+                }
+            ],
+            "next": []
+        },
+        {
+            "code": "LAB",
+            "name": "Laboratory",
+            "icon": "biotech",
+            "unit_label": "Window",
+            "place": null,
+            "points": [
+                {
+                    "number": 1,
+                    "label": "Window 1",
+                    "is_open": true,
+                    "serving": "P-029"
+                },
+                {
+                    "number": 2,
+                    "label": "Window 2",
+                    "is_open": true,
+                    "serving": null
+                }
+            ],
+            "next": [
+                {
+                    "number": "R-059",
+                    "lane": "regular"
+                }
+            ]
+        }
+    ],
+    "latest_call_id": 885,
+    "calls": [
+        {
+            "id": 885,
+            "kind": "call",
+            "number": "P-029",
+            "lane": "priority",
+            "patient_type": "senior",
+            "department_code": "LAB",
+            "department_name": "Laboratory",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:56:00+08:00"
+        },
+        {
+            "id": 884,
+            "kind": "call",
+            "number": "P-028",
+            "lane": "priority",
+            "patient_type": "senior",
+            "department_code": "OPD",
+            "department_name": "OPD",
+            "unit_label": "Window",
+            "point_number": 2,
+            "place": null,
+            "called_at": "2026-10-20T09:52:00+08:00"
+        },
+        {
+            "id": 883,
+            "kind": "call",
+            "number": "R-061",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "OPD",
+            "department_name": "OPD",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:50:00+08:00"
+        },
+        {
+            "id": 882,
+            "kind": "call",
+            "number": "R-060",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "CSH",
+            "department_name": "Cashier",
+            "unit_label": "Counter",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:48:00+08:00"
+        },
+        {
+            "id": 881,
+            "kind": "call",
+            "number": "R-057",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "INF",
+            "department_name": "Information",
+            "unit_label": "Counter",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:48:00+08:00"
+        },
+        {
+            "id": 880,
+            "kind": "call",
+            "number": "P-027",
+            "lane": "priority",
+            "patient_type": "senior",
+            "department_code": "LAB",
+            "department_name": "Laboratory",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:47:00+08:00"
+        },
+        {
+            "id": 879,
+            "kind": "call",
+            "number": "R-058",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "LAB",
+            "department_name": "Laboratory",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:42:00+08:00"
+        },
+        {
+            "id": 878,
+            "kind": "call",
+            "number": "P-026",
+            "lane": "priority",
+            "patient_type": "senior",
+            "department_code": "OPD",
+            "department_name": "OPD",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:40:00+08:00"
+        },
+        {
+            "id": 877,
+            "kind": "call",
+            "number": "R-056",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "XRY",
+            "department_name": "X-ray",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:39:00+08:00"
+        },
+        {
+            "id": 876,
+            "kind": "call",
+            "number": "R-055",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "CSH",
+            "department_name": "Cashier",
+            "unit_label": "Counter",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:38:00+08:00"
+        },
+        {
+            "id": 875,
+            "kind": "call",
+            "number": "R-054",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "INF",
+            "department_name": "Information",
+            "unit_label": "Counter",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:37:00+08:00"
+        },
+        {
+            "id": 874,
+            "kind": "call",
+            "number": "R-053",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "INF",
+            "department_name": "Information",
+            "unit_label": "Counter",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:33:00+08:00"
+        },
+        {
+            "id": 873,
+            "kind": "call",
+            "number": "P-025",
+            "lane": "priority",
+            "patient_type": "pwd",
+            "department_code": "CSH",
+            "department_name": "Cashier",
+            "unit_label": "Counter",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:32:00+08:00"
+        },
+        {
+            "id": 872,
+            "kind": "call",
+            "number": "R-051",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "OPD",
+            "department_name": "OPD",
+            "unit_label": "Window",
+            "point_number": 2,
+            "place": null,
+            "called_at": "2026-10-20T09:27:00+08:00"
+        },
+        {
+            "id": 871,
+            "kind": "call",
+            "number": "R-050",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "OPD",
+            "department_name": "OPD",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:19:00+08:00"
+        },
+        {
+            "id": 870,
+            "kind": "call",
+            "number": "R-048",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "OPD",
+            "department_name": "OPD",
+            "unit_label": "Window",
+            "point_number": 2,
+            "place": null,
+            "called_at": "2026-10-20T09:16:00+08:00"
+        },
+        {
+            "id": 869,
+            "kind": "call",
+            "number": "R-045",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "OPD",
+            "department_name": "OPD",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:15:00+08:00"
+        },
+        {
+            "id": 868,
+            "kind": "call",
+            "number": "R-052",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "CSH",
+            "department_name": "Cashier",
+            "unit_label": "Counter",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:12:00+08:00"
+        },
+        {
+            "id": 867,
+            "kind": "call",
+            "number": "P-024",
+            "lane": "priority",
+            "patient_type": "senior",
+            "department_code": "OPD",
+            "department_name": "OPD",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:10:00+08:00"
+        },
+        {
+            "id": 866,
+            "kind": "call",
+            "number": "R-040",
+            "lane": "regular",
+            "patient_type": "regular",
+            "department_code": "LAB",
+            "department_name": "Laboratory",
+            "unit_label": "Window",
+            "point_number": 1,
+            "place": null,
+            "called_at": "2026-10-20T09:09:00+08:00"
+        }
+    ]
+}
