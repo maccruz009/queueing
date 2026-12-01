@@ -38,6 +38,7 @@ export default function KioskDrawer({ kiosk, depts, initialTab = 'kiosk', checkl
     if (!dirty) return onClose()
     if (!draft.name.trim()) { setTab('kiosk'); return setError('Enter a kiosk name.') }
     if (draft.departments !== 'ALL' && !draft.departments.length) { setTab('kiosk'); return setError('Choose at least one department.') }
+    if (ks.one_button && (draft.departments === 'ALL' || draft.departments.length !== 1)) { setTab('kiosk'); return setError('A one-button kiosk must offer exactly one department.') }
     const v = validPc(draft)
     if (v) { setTab('pc'); return setError(v) }
     setBusy(true)
@@ -68,7 +69,7 @@ export default function KioskDrawer({ kiosk, depts, initialTab = 'kiosk', checkl
             <>
               <div className="field">
                 <span className="dr-label-row"><span className="field-label">Preview</span><small>Updates as you edit</small></span>
-                <KioskPreview k={{ ...kiosk, ...draft, status: 'online' }} />
+                <KioskPreview k={{ ...kiosk, ...draft, status: 'online' }} depts={depts} />
               </div>
               <div className="dr-grid">
                 <label className="field"><span className="field-label">Kiosk name</span>
@@ -78,6 +79,8 @@ export default function KioskDrawer({ kiosk, depts, initialTab = 'kiosk', checkl
               </div>
               <div className="field"><span className="field-label">Departments offered</span>
                 <DeptChips value={draft.departments} depts={depts} onChange={(v) => set({ departments: v })} /></div>
+              <Toggle on={!!ks.one_button} title="One-button kiosk" sub='One "Get your number" button: Regular tickets only, for one department (no patient type or department screens)' onClick={() => setKs({ one_button: !ks.one_button })} />
+              {ks.one_button && (draft.departments === 'ALL' || draft.departments.length !== 1) && <small className="dr-help">Choose exactly one department above.</small>}
               <Toggle on={ks.print} title="Print tickets" sub="Prints each ticket on the kiosk's default printer" onClick={() => setKs({ print: !ks.print })} />
               <div className="field">
                 <span className="dr-label-row"><span className="field-label">Return to start</span><b className="dr-val">{ks.return_sec} s</b></span>

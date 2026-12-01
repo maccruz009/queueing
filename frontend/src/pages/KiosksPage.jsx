@@ -208,7 +208,7 @@ export default function KiosksPage() {
           return (
             <div className="d-card" key={k.id}>
               <button type="button" className="d-card-pv" title="Open kiosk settings" onClick={() => setDrawer({ id: k.id, tab: 'kiosk' })}>
-                <KioskPreview k={k} />
+                <KioskPreview k={k} depts={depts} />
               </button>
               <div className="d-card-body">
                 <div className="d-card-top">

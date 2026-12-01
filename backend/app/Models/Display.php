@@ -15,7 +15,8 @@ class Display extends Model
     public const KIOSK_CHECKLIST = [...self::CHECKLIST, 'printer'];
 
     /** Kiosk settings when none are saved (also fills missing keys). */
-    public const KIOSK_DEFAULTS = ['print' => true, 'return_sec' => 15, 'show_ahead' => true];
+    /** one_button: a single "Get your number" button — Regular tickets for its one department only. */
+    public const KIOSK_DEFAULTS = ['print' => true, 'return_sec' => 15, 'show_ahead' => true, 'one_button' => false];
 
     /** Heartbeat thresholds (seconds). */
     public const STALE_AFTER = 30;

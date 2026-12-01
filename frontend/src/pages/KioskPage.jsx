@@ -19,7 +19,7 @@ const PC_IP = params.get('ip') || null
 const PC_MAC = params.get('mac') || null
 const LAUNCHER = params.get('launcher') === '1' // started by start-kiosk.bat (silent printing)
 const TOKEN_KEY = 'mmg-kiosk-token'
-const KIOSK_VERSION = '1.1.0' // 1.1.0: screen transition animations
+const KIOSK_VERSION = '1.2.0' // 1.1.0: screen transition animations · 1.2.0: one-button kiosk
 const HEARTBEAT_MS = 5000
 // Back to the welcome screen after this long without a touch on the patient-type or
 // department screen, so the next person never starts mid-way with someone else's choice.
@@ -40,10 +40,11 @@ const URL_CONFIG = {
   print: params.get('print') === '1',
   return_sec: Math.min(60, Math.max(5, Number(params.get('return')) || 15)),
   show_ahead: params.get('ahead') !== '0',
+  one_button: false,
 }
 /** A managed kiosk's settings until its first heartbeat answers (same as the server's
  *  KIOSK_DEFAULTS): printing stays on even if that first heartbeat fails after a reboot. */
-const MANAGED_START = { departments: 'ALL', print: true, return_sec: 15, show_ahead: true }
+const MANAGED_START = { departments: 'ALL', print: true, return_sec: 15, show_ahead: true, one_button: false }
 const PRINT_MS = 2200
 const REFRESH_MS = 30000
 
@@ -148,7 +149,7 @@ export default function KioskPage() {
         if (res.settings_version !== version) {
           version = res.settings_version
           const st = res.settings
-          setCfg({ departments: st.departments, print: st.print, return_sec: st.return_sec, show_ahead: st.show_ahead })
+          setCfg({ departments: st.departments, print: st.print, return_sec: st.return_sec, show_ahead: st.show_ahead, one_button: !!st.one_button })
         }
         for (const cmd of res.commands) {
           if (cmd === 'reload') {
@@ -253,14 +254,14 @@ export default function KioskPage() {
     if (printed && countdown <= 0) reset()
   }, [printed, countdown, reset])
 
-  const issue = async (dept) => {
+  const issue = async (dept, patientType = type) => {
     if (issuing) return
     setIssuing(true)
     setError('')
     try {
       // A managed kiosk sends its token, so the ticket is tagged and its departments are enforced.
       const token = mode === 'managed' ? storedToken() : null
-      const { data } = await api.post('/kiosk/tickets', { department_id: dept.id, patient_type: type },
+      const { data } = await api.post('/kiosk/tickets', { department_id: dept.id, patient_type: patientType },
         token ? { headers: { 'X-Display-Token': token } } : undefined)
       setTicket(data)
       setStep('ticket')
@@ -285,9 +286,11 @@ export default function KioskPage() {
   // be in the queue but the patient would have no paper. Home/logo wait until it has printed.
   const printingNow = step === 'ticket' && !printed
   const goHome = () => { if (!printingNow) reset() }
+  // One-button kiosk: a single "Get your number" button for its one department, Regular only.
+  const single = cfg.one_button ? offered[0] : null
 
   return (
-    <div className={`kiosk${step === 'welcome' ? ' welcome' : ''}`}>
+    <div className={`kiosk${step === 'welcome' ? ' welcome' : ''}${cfg.one_button ? ' one-btn' : ''}`}>
       <header className="k-header" data-noprint="">
         <button type="button" className="k-brand" onClick={goHome}>
           <img src="/logo.png" alt="Medical Mission Group Hospital logo" />
@@ -300,7 +303,29 @@ export default function KioskPage() {
       </header>
 
       <main className="k-main">
-        {step === 'welcome' && (
+        {step === 'welcome' && cfg.one_button && (
+          <div className="k-welcome k-one">
+            {single ? (
+              <>
+                <div className="k-one-text">
+                  <h1>{single.name}</h1>
+                  <p>{greeting}! Tap the button to get your queue number.</p>
+                </div>
+                {error && <div className="k-error" role="alert"><Icon name="error" />{error}</div>}
+                <button type="button" className="k-cta k-one-btn" onClick={() => issue(single, 'regular')} disabled={issuing}>
+                  <Icon name="confirmation_number" />{issuing ? 'Please wait…' : 'Get your number'}
+                </button>
+              </>
+            ) : (
+              <div className="k-one-text">
+                <h1>Sorry</h1>
+                <p>Queue numbers are not available here right now. Please ask at the Information Desk.</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {step === 'welcome' && !cfg.one_button && (
           <div className="k-welcome">
             <div className="k-hero">
               <span>{greeting},</span>
@@ -324,12 +349,13 @@ export default function KioskPage() {
           </div>
         )}
 
-        {step !== 'welcome' && (
+        {/* One-button kiosk: no Back/Home bar — the ticket screen has Done (and returns by itself). */}
+        {step !== 'welcome' && !cfg.one_button && (
           <div className="k-flow-bar" data-noprint="">
             <button type="button" className="k-back" disabled={printingNow} onClick={step === 'dept' ? () => { setError(''); setStep('type') } : goHome}>
               <Icon name="arrow_back" />{step === 'ticket' ? 'Home' : 'Back'}
             </button>
-            <div className="k-stepper">
+            {!cfg.one_button && <div className="k-stepper">
               {STEP_LABELS.map((label, i) => {
                 const state = i < idx ? 'done' : i === idx ? 'cur' : ''
                 return (
@@ -339,7 +365,7 @@ export default function KioskPage() {
                   </div>
                 )
               })}
-            </div>
+            </div>}
           </div>
         )}
 
@@ -447,7 +473,7 @@ export default function KioskPage() {
         )}
       </main>
 
-      <footer className="k-footer" data-noprint=""><Icon name="accessible" />Priority lanes for Senior Citizens and PWD</footer>
+      <footer className="k-footer" data-noprint=""><Icon name="accessible" />{cfg.one_button ? 'Senior Citizens and PWD: please get a priority number at the main kiosk' : 'Priority lanes for Senior Citizens and PWD'}</footer>
 
       {/* A patient on the ticket screen finishes first; pairing shows once it returns to the start. */}
       {mode === 'pairing' && step !== 'ticket' && (

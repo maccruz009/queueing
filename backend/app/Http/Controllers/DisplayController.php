@@ -240,6 +240,7 @@ class DisplayController extends Controller
             'kiosk_settings.print' => ['sometimes', 'boolean'],
             'kiosk_settings.return_sec' => ['sometimes', 'integer', 'between:5,60'],
             'kiosk_settings.show_ahead' => ['sometimes', 'boolean'],
+            'kiosk_settings.one_button' => ['sometimes', 'boolean'],
             'auto_wake' => ['sometimes', 'boolean'],
             'auto_wake_time' => ['sometimes', 'nullable', 'regex:/^([01]\d|2[0-3]):[0-5]\d$/'],
             'auto_wake_days' => ['sometimes', 'nullable', 'array'],
@@ -310,6 +311,12 @@ class DisplayController extends Controller
                 // Partial updates keep the other settings (same key order as the defaults).
                 $current = $display?->kioskSettings() ?? Display::KIOSK_DEFAULTS;
                 $data['kiosk_settings'] = array_merge($current, array_intersect_key($data['kiosk_settings'] ?? [], Display::KIOSK_DEFAULTS));
+            }
+            // A one-button kiosk issues for exactly one department.
+            $settings = $data['kiosk_settings'] ?? $display?->kioskSettings() ?? Display::KIOSK_DEFAULTS;
+            $offered = array_key_exists('departments', $data) ? $data['departments'] : $display?->departments;
+            if ($settings['one_button'] && (! is_array($offered) || count($offered) !== 1)) {
+                throw ValidationException::withMessages(['departments' => 'A one-button kiosk must offer exactly one department.']);
             }
         } else {
             unset($data['kiosk_settings']);

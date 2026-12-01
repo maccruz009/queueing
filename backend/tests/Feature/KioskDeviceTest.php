@@ -46,7 +46,7 @@ class KioskDeviceTest extends TestCase
         $kiosk->forceFill(['last_seen_at' => now(), 'sound_started' => false])->save();
 
         $this->assertSame('online', $kiosk->fresh()->status(), 'kiosks never report "no-sound"');
-        $this->assertSame(['print' => true, 'return_sec' => 30, 'show_ahead' => true], $kiosk->kioskSettings());
+        $this->assertSame(['print' => true, 'return_sec' => 30, 'show_ahead' => true, 'one_button' => false], $kiosk->kioskSettings());
         $this->assertContains('printer', $kiosk->checklistKeys());
         $this->assertTrue($kiosk->offers('OPD'));
 
@@ -71,7 +71,7 @@ class KioskDeviceTest extends TestCase
         [$kiosk, $token] = $this->kiosk(['departments' => ['OPD', 'LAB'], 'kiosk_settings' => ['print' => false, 'return_sec' => 20]]);
         $this->beat($token, ['chrome_flags' => true])->assertOk()   // no sound_started needed
             ->assertJsonPath('display.kind', 'kiosk')
-            ->assertJsonPath('settings', ['departments' => ['OPD', 'LAB'], 'print' => false, 'return_sec' => 20, 'show_ahead' => true]);
+            ->assertJsonPath('settings', ['departments' => ['OPD', 'LAB'], 'print' => false, 'return_sec' => 20, 'show_ahead' => true, 'one_button' => false]);
 
         // TV displays still require sound_started.
         $tvToken = Str::random(64);
@@ -119,6 +119,40 @@ class KioskDeviceTest extends TestCase
         $this->assertSame(0, Ticket::count());
     }
 
+    public function test_one_button_kiosk_issues_regular_tickets_only(): void
+    {
+        [, $token] = $this->kiosk(['departments' => ['CSH'], 'kiosk_settings' => ['one_button' => true] + Display::KIOSK_DEFAULTS]);
+        $csh = Department::where('code', 'CSH')->first();
+        $this->beat($token)->assertOk()->assertJsonPath('settings.one_button', true);
+
+        foreach (['senior', 'pwd'] as $type) {
+            $this->withHeader('X-Display-Token', $token)
+                ->postJson('/api/kiosk/tickets', ['department_id' => $csh->id, 'patient_type' => $type])
+                ->assertStatus(422)->assertJsonPath('errors.patient_type.0', 'This kiosk issues Regular tickets only.');
+        }
+        $this->assertSame(0, Ticket::count());
+
+        $this->withHeader('X-Display-Token', $token)
+            ->postJson('/api/kiosk/tickets', ['department_id' => $csh->id, 'patient_type' => 'regular'])
+            ->assertCreated()->assertJsonPath('lane', 'regular');
+    }
+
+    public function test_one_button_kiosk_needs_exactly_one_department(): void
+    {
+        [$kiosk] = $this->kiosk();
+        $this->admin();
+
+        $this->patchJson("/api/displays/{$kiosk->id}", ['kiosk_settings' => ['one_button' => true]])
+            ->assertStatus(422)->assertJsonPath('errors.departments.0', 'A one-button kiosk must offer exactly one department.');
+        $this->patchJson("/api/displays/{$kiosk->id}", ['departments' => ['CSH', 'LAB'], 'kiosk_settings' => ['one_button' => true]])
+            ->assertStatus(422);
+        $this->patchJson("/api/displays/{$kiosk->id}", ['departments' => ['CSH'], 'kiosk_settings' => ['one_button' => true]])
+            ->assertOk()->assertJsonPath('kiosk_settings.one_button', true);
+        // Adding a second department while it is on is refused too.
+        $this->patchJson("/api/displays/{$kiosk->id}", ['departments' => ['CSH', 'LAB']])->assertStatus(422);
+        $this->patchJson("/api/displays/{$kiosk->id}", ['departments' => 'ALL', 'kiosk_settings' => ['one_button' => false]])->assertOk();
+    }
+
     public function test_url_mode_and_foreign_tokens_still_issue_tickets(): void
     {
         $opd = Department::where('code', 'OPD')->first();
@@ -154,7 +188,7 @@ class KioskDeviceTest extends TestCase
             'kind' => 'kiosk', 'code' => $kReq['code'], 'name' => 'Lobby Kiosk', 'departments' => ['OPD'],
             'kiosk_settings' => ['return_sec' => 20], 'voice_rate' => 1.2,   // TV-only field ignored for kiosks
         ])->assertCreated()->assertJsonPath('kind', 'kiosk')
-            ->assertJsonPath('kiosk_settings', ['print' => true, 'return_sec' => 20, 'show_ahead' => true])
+            ->assertJsonPath('kiosk_settings', ['print' => true, 'return_sec' => 20, 'show_ahead' => true, 'one_button' => false])
             ->assertJsonPath('checklist.printer', false)->json('id');
         $this->getJson('/api/device/pair/'.$kReq['poll_token'])->assertJsonPath('paired', true);
         $this->assertSame(0.9, Display::find($id)->voice_rate, 'voice_rate was not applied to the kiosk');
@@ -190,7 +224,7 @@ class KioskDeviceTest extends TestCase
 
         $this->patchJson("/api/displays/{$kiosk->id}", ['kiosk_settings' => ['return_sec' => 70]])->assertStatus(422);
         $this->patchJson("/api/displays/{$kiosk->id}", ['kiosk_settings' => ['print' => false]])->assertOk()
-            ->assertJsonPath('kiosk_settings', ['print' => false, 'return_sec' => 15, 'show_ahead' => true]);
+            ->assertJsonPath('kiosk_settings', ['print' => false, 'return_sec' => 15, 'show_ahead' => true, 'one_button' => false]);
 
         $this->app['auth']->forgetGuards();
         $res = $this->beat($token);

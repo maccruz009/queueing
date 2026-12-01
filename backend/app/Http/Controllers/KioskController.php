@@ -54,6 +54,9 @@ class KioskController extends Controller
         if ($kiosk && ! $kiosk->offers($department->code)) {
             throw ValidationException::withMessages(['department_id' => "This kiosk doesn't offer that department."]);
         }
+        if ($kiosk && $kiosk->kioskSettings()['one_button'] && $data['patient_type'] !== 'regular') {
+            throw ValidationException::withMessages(['patient_type' => 'This kiosk issues Regular tickets only.']);
+        }
         $ticket = $issuer->issue($department, $data['patient_type'], null, $kiosk?->id);
         $ticket->setRelation('department', $department);
 

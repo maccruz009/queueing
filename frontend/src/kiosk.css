@@ -185,6 +185,58 @@
 .k-id-count { margin-top: 16px; padding: 12px 28px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 22px; font-weight: 600; }
 
 /* Only the ticket prints (58/80 mm thermal or A4 via the browser), as short as possible. */
+/* ---------------------------------------------------------------------------------------
+   One-button kiosk (setting "One-button kiosk"): one department, Regular tickets only.
+   Fills the whole screen at any size — the button takes every pixel under the greeting.
+   Tuned for the Cashier kiosk's 800x480 touchscreen (Orange Pi). Screen only: the printed
+   ticket is unchanged, and the full kiosk (no .one-btn) never matches.
+   --------------------------------------------------------------------------------------- */
+@media screen {
+  .kiosk.one-btn, .kiosk.one-btn.welcome { height: 100vh; min-height: 0; overflow: hidden; background: linear-gradient(160deg,#1A5BC9 0%,#1E63D6 45%,#3F7FE2 100%); }
+  .kiosk.one-btn .k-header { padding: clamp(8px,2.2vh,20px) clamp(16px,3vw,56px); gap: 10px; flex-wrap: nowrap; }
+  .kiosk.one-btn .k-main { flex: 1; min-height: 0; max-width: none; padding: 0 clamp(16px,3vw,56px); }
+  .kiosk.one-btn .k-footer { padding: clamp(6px,1.6vh,16px) 16px; color: rgba(255,255,255,.88); font-size: clamp(12px,2.6vh,18px); }
+  .kiosk.one-btn .k-footer .ms { color: #fff; }
+
+  /* Welcome: department name, one line, button — centred and spread over the height. */
+  .kiosk.one-btn .k-one { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: clamp(6px,2vh,24px); padding: 0 0 clamp(4px,1.5vh,16px); text-align: center; }
+  .kiosk.one-btn .k-one-text { display: flex; flex-direction: column; gap: clamp(4px,1.4vh,14px); color: #fff; animation: k-up .55s cubic-bezier(.2,.7,.2,1) .06s backwards; }
+  .kiosk.one-btn .k-one-text h1 { font-size: clamp(36px,11vh,104px); font-weight: 700; letter-spacing: -1px; line-height: 1; }
+  .kiosk.one-btn .k-one-text p { margin: 0; font-size: clamp(15px,3.8vh,28px); opacity: .92; }
+  .kiosk.one-btn .k-one .k-error { max-width: 640px; }
+  .kiosk.one-btn .k-one-btn { width: min(100%, clamp(320px,62vw,720px)); height: clamp(64px,18vh,150px); flex: none; border-radius: 999px; font-size: clamp(22px,6vh,52px); gap: clamp(10px,2vh,20px); background: #fff; color: var(--blue); box-shadow: 0 14px 36px rgba(10,35,80,.32); position: relative; isolation: isolate; animation: k-up .6s cubic-bezier(.2,.7,.2,1) .14s backwards; } /* isolate: the rings (z-index -1) stay above the page background */
+  /* Two soft rings ripple out from the button, one second apart: "tap here". */
+  .kiosk.one-btn .k-one-btn::before, .kiosk.one-btn .k-one-btn::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgba(255,255,255,.55); pointer-events: none; opacity: 0; will-change: transform, opacity; animation: k-ring 2s ease-out .8s infinite; }
+  .kiosk.one-btn .k-one-btn::after { animation-delay: 1.8s; }
+  .kiosk.one-btn .k-one-btn .ms { font-size: 1.2em; }
+  .kiosk.one-btn .k-one-btn:hover:not(:disabled) { background: #fff; }
+  .kiosk.one-btn .k-one-btn:active:not(:disabled) { background: var(--tint); transform: scale(.98); }
+  .kiosk.one-btn .k-one-btn:disabled, .kiosk.one-btn .k-one-btn:disabled::before, .kiosk.one-btn .k-one-btn:disabled::after { animation: none; }
+  .kiosk.one-btn .k-one-btn:disabled { opacity: .75; }
+
+  /* Ticket: message + Reprint/Done | the ticket, both full height (Done replaces Home). */
+  .kiosk.one-btn .k-ticket-screen { flex: 1; min-height: 0; grid-template-columns: 1fr 1fr; align-items: stretch; gap: clamp(14px,3vw,40px); padding: 0; }
+  .kiosk.one-btn .k-status { justify-content: flex-start; gap: clamp(2px,.8vh,10px); padding: clamp(4px,1.5vh,16px) 0 0; }
+  .kiosk.one-btn .k-status > .k-status-icon { font-size: clamp(28px,7vh,56px); }
+  .kiosk.one-btn .k-status h1 { font-size: clamp(24px,6.6vh,56px); }
+  .kiosk.one-btn .k-status > span { font-size: clamp(13px,3vh,22px); }
+  .kiosk.one-btn .k-instructions { flex: 1; min-height: 0; margin-top: clamp(6px,2vh,24px); padding: clamp(10px,2.6vh,24px); gap: clamp(8px,2vh,16px); border-radius: clamp(16px,4vh,28px); }
+  .kiosk.one-btn .k-proceed { font-size: clamp(13px,3vh,20px); }
+  .kiosk.one-btn .k-actions { flex: 1; min-height: 0; flex-wrap: nowrap; }
+  .kiosk.one-btn .k-reprint, .kiosk.one-btn .k-done { height: auto; min-height: 48px; min-width: 0; font-size: clamp(15px,3.6vh,26px); border-radius: clamp(12px,3vh,22px); }
+  .kiosk.one-btn .k-countdown { font-size: clamp(11px,2.6vh,16px); }
+  .kiosk.one-btn .k-printer { justify-content: flex-start; padding-top: clamp(4px,1.5vh,16px); }
+}
+/* "Get your number": the button stays still while a white ring ripples out from it and fades. */
+/* Transform + opacity only, so the Pi's GPU does it (box-shadow redrew every frame: 55% CPU). */
+@keyframes k-ring {
+  0% { transform: scale(1); opacity: .9; }
+  100% { transform: scale(1.14, 1.75); opacity: 0; }
+}
+/* The ticket drawing is ~470px tall: shrink it to the space on short screens. */
+@media screen and (max-height: 600px) { .kiosk.one-btn .k-printer { zoom: .82; } }
+@media screen and (min-height: 601px) and (max-height: 800px) { .kiosk.one-btn .k-printer { zoom: .9; } }
+
 /* No page margins → Chrome prints no header/footer (title, date, URL, page no.).
    A named page, so it only applies to the kiosk: App loads every page's CSS, and a plain
    @page rule made Admin pages print without margins too. */
